@@ -14,3 +14,27 @@ Free, official or widely used sources. Add your own (Scaler, Zeux, old notes) as
 | Behavioral | STAR method · *The Staff Engineer's Path* (Tanya Reilly) · staffeng.com |
 | English | Record yourself; compare Day 1, 19 and 29 recordings |
 | EQ & resilience | *Deep Work* · *Atomic Habits* · Inner Engineering program · *Emotional Intelligence* (Daniel Goleman) |
+
+## Principles & Patterns (C#)
+
+- refactoring.guru — design patterns with C# examples (the 12 on the plan) and code smells
+- *Clean Code* — Robert C. Martin (DRY, SRP, naming)
+- *Head First Design Patterns* (2nd ed.) — easiest way into GoF patterns
+- Microsoft Learn: "Architectural principles" in the .NET architecture e-book (SOLID, DI, separation of concerns)
+
+## AWS
+
+- AWS Skill Builder — "AWS Cloud Practitioner Essentials" (free) for the service tour
+- AWS docs: DynamoDB Developer Guide → "Best practices for designing and architecting" (partition keys, single-table design)
+- Microsoft Learn: "AWS to Azure services comparison" — use it to build your Azure ↔ AWS map
+- AWS Well-Architected Framework — compare with Azure Well-Architected
+
+## Claude Agent SDK
+
+- code.claude.com/docs/en/agent-sdk — overview, subagents, custom tools (MCP), hooks, permissions
+- Packages: `claude-agent-sdk` (Python), `@anthropic-ai/claude-agent-sdk` (TypeScript)
+
+## RAG with Azure AI Search
+
+- Microsoft Learn: "RAG in Azure AI Search", "Hybrid search", "Semantic ranking", "Integrated vectorization"
+- Microsoft Learn: "Evaluation of generative AI applications" (groundedness, relevance)

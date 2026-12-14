@@ -1,4 +1,4 @@
-# AI Projects (Azure OpenAI + Semantic Kernel + MCP in C#)
+# AI Projects (Azure OpenAI + Semantic Kernel + MCP in C# + Claude Agent SDK)
 
 Three small projects that build on each other and on your insurance domain experience. Each should end up as its own GitHub repo with a README, an architecture diagram and a short demo.
 
@@ -11,6 +11,8 @@ Three small projects that build on each other and on your insurance domain exper
 - Retrieval plugin (`[KernelFunction]`) used via function calling; answers cite the source chunk
 - A function-invocation filter that logs every tool call
 - 5 evaluation questions with expected answers
+
+- Days 11, 23, 35: Azure AI Search index with vector + metadata fields, hybrid search + semantic ranker, then recall@k and groundedness on your eval set
 
 **Interview story:** chunking choices, hybrid vs vector search, how you measured groundedness.
 
@@ -37,4 +39,7 @@ Three small projects that build on each other and on your insurance domain exper
 - Day 24: write the same agent loop with no framework, to show you understand what frameworks do
 - Day 25: eval set run from a script, LLM-as-judge with a rubric
 
-**Interview story:** orchestration pattern choice, safety (prompt injection, human-in-the-loop), cost per claim.
+- Days 20, 22, 24, 27: the same idea with the **Claude Agent SDK** — first agent with `query()`, allowed tools, permissions and hooks, a custom tool through an MCP server, then 2 subagents (policy checker, reviewer) the main agent delegates to
+- Day 34: connect your C# MCP server (Project 2) to the Agent SDK agent and run triage end to end with an orchestrator + 2 subagents
+
+**Interview story:** orchestration pattern choice, safety (prompt injection, human-in-the-loop), cost per claim, and when to use subagents (separate context, parallel side tasks) vs one agent. Compare Semantic Kernel and the Claude Agent SDK.

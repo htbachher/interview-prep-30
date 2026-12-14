@@ -1,19 +1,20 @@
 import { useEffect, useState } from 'react'
-import { dayOf, slotKey, MODULES, TRACKS, weekOf } from '../data/index.ts'
+import { dayOf, slotKey, MODULES, TRACKS, weekOf, LAST_DAY, modulesUpTo } from '../data/index.ts'
 import type { Slot } from '../data/types.ts'
-import { MORNING, LUNCH, EVENING_WALK, DINNER, NIGHT, STRETCH_START, WINDOWS, packDay, fmt12, toMin, toHHMM, focusSplit, BREAK_IDEAS, type LifeBlock } from '../data/routine.ts'
+import { MORNING, LUNCH, EVENING_WALK, DINNER, NIGHT, stretchStart, WINDOWS, packDay, fmt12, toMin, toHHMM, focusSplit, BREAK_IDEAS, type LifeBlock } from '../data/routine.ts'
 import { useStore } from '../lib/store.ts'
 import {
   dayNumber, fmtDate, quizModules, pickQuestions, recordQuiz, completeReflect, recordTest, reviewModules, weakestModule,
   QUIZ_SIZE, QUIZ_PASS, STRETCH_MIN, TEST_SIZE, FINAL_SIZE, REFLECT_MIN_CHARS, addFocusDone, syncBadges,
+  recoveryFor, recordRecovery, RECOVERY_MIN,
 } from '../lib/game.ts'
-import { weekModules, MODULES as ALL } from '../data/index.ts'
+import { weekModules } from '../data/index.ts'
 import { Quiz, type QuizAnswer } from './Quiz.tsx'
 import { HabitPanel } from './HabitPanel.tsx'
 
 interface Props { day: number; onGo: (view: string) => void; toast: (msg: string) => void }
 
-type QuizCtx = { title: string; subtitle?: string; qids: string[]; index: number; mode: 'quiz' | 'test' | 'final' }
+type QuizCtx = { title: string; subtitle?: string; qids: string[]; index: number; mode: 'quiz' | 'test' | 'final' | 'recovery' }
 
 export function DayView({ day, onGo, toast }: Props) {
   const s = useStore()
@@ -29,8 +30,8 @@ export function DayView({ day, onGo, toast }: Props) {
     const slot = d.slots[index]
     if (slot.kind === 'test' || slot.kind === 'final') {
       const final = slot.kind === 'final'
-      const mods = final ? Object.keys(ALL) : weekModules(weekOf(day))
-      setQuiz({ title: slot.title, subtitle: final ? 'Everything from 30 days' : 'Surprise questions from this week', qids: pickQuestions(mods, final ? FINAL_SIZE : TEST_SIZE), index, mode: final ? 'final' : 'test' })
+      const mods = final ? modulesUpTo(day) : weekModules(weekOf(day))
+      setQuiz({ title: slot.title, subtitle: final ? 'Everything from the 30 days' : 'Surprise questions from this week', qids: pickQuestions(mods, final ? FINAL_SIZE : TEST_SIZE), index, mode: final ? 'final' : 'test' })
       return
     }
     const mods = quizModules(day, slot)
@@ -38,9 +39,20 @@ export function DayView({ day, onGo, toast }: Props) {
     setQuiz({ title: slot.title, subtitle: `${QUIZ_SIZE} questions · ${QUIZ_PASS} right to pass`, qids: pickQuestions(mods, QUIZ_SIZE, last), index, mode: 'quiz' })
   }
 
+  const recovery = locked ? null : recoveryFor(s, day)
+  const recState = s.recovery?.[day]
+  const startRecovery = () => {
+    if (!recovery) return
+    const last = s.quizzes.filter(q => q.key === `rec-${day}`).at(-1)?.qids ?? []
+    setQuiz({ title: `Recovery: Day ${recovery.missedDay}`, subtitle: `${QUIZ_SIZE} questions on what you missed · ${QUIZ_PASS} right to pass`, qids: pickQuestions(recovery.modules, QUIZ_SIZE, last), index: -1, mode: 'recovery' })
+  }
+
   const finish = (answers: QuizAnswer[]) => {
     if (!quiz) return
-    if (quiz.mode === 'quiz') {
+    if (quiz.mode === 'recovery') {
+      const ok = recordRecovery(day, answers.map(a => a.qid), answers.map(a => a.correct))
+      toast(ok ? 'Recovery done ✅ — the day can count for your streak again' : 'Not yet — re-read the missed topics and retake')
+    } else if (quiz.mode === 'quiz') {
       const ok = recordQuiz(day, quiz.index, answers.map(a => a.qid), answers.map(a => a.correct))
       toast(ok ? 'Passed ✅ XP earned' : `Not yet — ${STRETCH_MIN}-min re-study block added tonight`)
     } else {
@@ -56,27 +68,40 @@ export function DayView({ day, onGo, toast }: Props) {
   rows.push(...placed.map(p => ({ start: p.start, end: p.end, slot: p.index })))
   for (const [ws, we] of WINDOWS) {
     const used = placed.filter(p => toMin(p.start) >= toMin(ws) && toMin(p.end) <= toMin(we))
+    if (ws === '20:30' && !used.length) continue // evening block only on long days
     const last = used.length ? Math.max(...used.map(p => toMin(p.end))) : toMin(ws)
     if (last < toMin(we)) rows.push({ start: toHHMM(last), end: we, free: true })
   }
   rows.sort((a, b) => toMin(a.start) - toMin(b.start))
 
   const stretches = s.stretches.filter(x => x.day === day)
+  const STRETCH_START = stretchStart(d.slots)
+  const recStart = toMin(STRETCH_START) + stretches.length * STRETCH_MIN
   const done = d.slots.filter((_, i) => s.slots[slotKey(day, i)]?.status === 'done').length
 
   return (
     <div className="dayview">
       <header className="dayhead">
         <div>
-          <div className="eyebrow">Day {day} of 30 · Week {weekOf(day)} · {fmtDate(day)}{day === todayN && ' · TODAY'}</div>
+          <div className="eyebrow">Day {day} of {LAST_DAY} · Week {weekOf(day)} · {fmtDate(day)}{day === todayN && ' · TODAY'}</div>
           <h2>{d.theme}</h2>
-          <div className="muted">{d.hours} h focused study{d.light ? ' (light Sunday)' : ''} · {done}/{d.slots.length} blocks done</div>
+          <div className="muted">{d.hours} h focused study{d.light ? (day > 30 ? ' (review day)' : ' (light Sunday)') : ''} · {done}/{d.slots.length} blocks done</div>
         </div>
         {locked && <div className="pill warn">Locked until {fmtDate(day)} — no skipping ahead</div>}
       </header>
 
       <div className="daygrid">
         <section className="timeline">
+          {recovery && (
+            <div className={`recovery ${recState?.status === 'done' ? 'done' : ''}`}>
+              <b>⚠️ Day {recovery.missedDay} was missed — recovery block required today</b>
+              <div className="muted small">Missed: {recovery.missed.join(' · ')}</div>
+              <div className="muted small">{RECOVERY_MIN} min tonight ({fmt12(toHHMM(recStart))}): re-read the missed topics, then pass a {QUIZ_SIZE}-question quiz ({QUIZ_PASS} right). Until then today does not count for your streak.</div>
+              {recState?.status === 'done'
+                ? <span className="pill ok">✓ recovered</span>
+                : <button className="primary" onClick={startRecovery}>{recState ? 'Retake recovery quiz' : 'I’ve caught up — take recovery quiz'}</button>}
+            </div>
+          )}
           {rows.map((r, k) => {
             if (r.life) return <LifeRow key={k} b={r.life} />
             if (r.free) return <div key={k} className="row free"><Time a={r.start} b={r.end} /><div>Free time — rest, family, no screens</div></div>
@@ -105,6 +130,11 @@ export function DayView({ day, onGo, toast }: Props) {
                 })}
             </div>
           </div>
+          {recovery && (
+            <div className="row life"><Time a={toHHMM(recStart)} b={toHHMM(recStart + RECOVERY_MIN)} />
+              <div><b>Recovery block: Day {recovery.missedDay}</b> <span className="muted small">— see the box at the top</span></div></div>
+          )}
+          {STRETCH_START !== '20:30' && (stretches.length > 0 || recovery) && <div className="muted small note">Tonight’s extra time runs after the evening study block, so it uses your reading time.</div>}
           {NIGHT.map((b, k) => <LifeRow key={`n${k}`} b={b} />)}
         </section>
 

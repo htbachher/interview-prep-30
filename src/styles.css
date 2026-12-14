@@ -117,3 +117,6 @@ aside { position: sticky; top: 70px; }
 
 .toasts { position: fixed; bottom: 18px; right: 18px; display: flex; flex-direction: column; gap: 8px; z-index: 30; }
 .toast { background: #1d1f24; color: #fff; padding: 10px 14px; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.recovery { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; margin-bottom: 10px; padding: 10px 12px; border-radius: 10px; background: #fff4e0; border: 1px solid #f0c27a; color: #6b4300; }
+.recovery.done { background: #e3f4ea; border-color: #9fd3b1; color: #1d5e37; }
+.note { padding: 2px 0 6px 0; }

@@ -1,10 +1,10 @@
 import { useRef } from 'react'
-import { PLAN, MODULES, TRACKS, slotKey, weekOf } from '../data/index.ts'
+import { PLAN, MODULES, TRACKS, slotKey, weekOf, LAST_DAY } from '../data/index.ts'
 import type { Track } from '../data/types.ts'
 import { useStore, exportJson, importJson, resetAll } from '../lib/store.ts'
 import {
   totalXp, level, streak, bestStreak, BADGES, LEVELS, moduleAccuracy, dayComplete, dayNumber, fmtDate,
-  QUIZ_SIZE, QUIZ_PASS, STRETCH_MIN, XP, SR_INTERVALS, READ_DELAY_SEC, REFLECT_MIN_CHARS,
+  QUIZ_SIZE, QUIZ_PASS, STRETCH_MIN, XP, SR_INTERVALS, READ_DELAY_SEC, REFLECT_MIN_CHARS, RECOVERY_MIN,
 } from '../lib/game.ts'
 
 export function PlanView({ onOpen }: { onOpen: (day: number) => void }) {
@@ -12,11 +12,11 @@ export function PlanView({ onOpen }: { onOpen: (day: number) => void }) {
   const todayN = dayNumber()
   return (
     <div className="page">
-      <h2>30-day roadmap</h2>
-      <p className="muted">Study hours rise every alternate day (5 h → 9 h by Day 19, then held at 9 h). Sundays are lighter, with the surprise test.</p>
+      <h2>30-day roadmap + review week</h2>
+      <p className="muted">Study hours rise every alternate day (6 h → 10 h by Day 19, then held at 10 h). Sundays are lighter, with the surprise test. Days 31–35 are 4.5-hour review days that sweep every track.</p>
       {[1, 2, 3, 4, 5].map(w => (
         <div key={w}>
-          <h3>{w === 5 ? 'Final days' : `Week ${w}`}</h3>
+          <h3>{w === 5 ? 'Final days & review week' : `Week ${w}`}</h3>
           <div className="plangrid">
             {PLAN.filter(d => weekOf(d.day) === w).map(d => {
               const done = d.slots.filter((_, i) => s.slots[slotKey(d.day, i)]?.status === 'done').length
@@ -44,7 +44,7 @@ export function Dashboard() {
   const lv = level(xp)
   const acc = moduleAccuracy(s)
   const tracks = (Object.keys(TRACKS) as Track[]).filter(t => Object.values(MODULES).some(m => m.track === t))
-  const todayN = Math.min(30, dayNumber())
+  const todayN = Math.min(LAST_DAY, dayNumber())
   const pastDays = PLAN.filter(d => d.day <= todayN)
   const planned = pastDays.reduce((a, d) => a + d.slots.length, 0)
   const done = pastDays.reduce((a, d) => a + d.slots.filter((_, i) => s.slots[slotKey(d.day, i)]?.status === 'done').length, 0)
@@ -105,6 +105,9 @@ export function Journal() {
         return (
           <div key={d.day} className="panel">
             <h3>Day {d.day} · {fmtDate(d.day)} {j?.focus ? <span className="muted small">focus {j.focus}/10</span> : null}</h3>
+            {j?.wentWell && <p><b>Went well:</b> {j.wentWell}</p>}
+            {j?.didnt && <p><b>Didn’t go well:</b> {j.didnt}</p>}
+            {j?.improve && <p><b>One improvement:</b> {j.improve}</p>}
             {j?.wins && <p><b>Wins:</b> {j.wins}</p>}
             {j?.anger && <p><b>Anger/impulse log:</b> {j.anger}</p>}
             {j?.tomorrow && <p><b>Tomorrow:</b> {j.tomorrow}</p>}
@@ -131,13 +134,17 @@ export function Guide() {
       <h2>How it works</h2>
       <ol>
         <li><b>Every hour is planned.</b> Each block is {`50`} min focus + 10 min break (30-min blocks: 25 + 5). Use the ▶ Focus timer and keep your phone in another room.</li>
-        <li><b>Tick → quiz.</b> “Mark done” opens {QUIZ_SIZE} multiple-choice questions. Get {QUIZ_PASS} right and the block is checked. Fewer, and it stays unchecked and a {STRETCH_MIN}-min re-study block is added to tonight’s stretch zone (from 8:30 PM). After re-studying, retake — you get fresh questions where possible.</li>
+        <li><b>Tick → quiz.</b> “Mark done” opens {QUIZ_SIZE} multiple-choice questions. Get {QUIZ_PASS} right and the block is checked. Fewer, and it stays unchecked and a {STRETCH_MIN}-min re-study block is added to tonight’s stretch zone (from 8:30 PM, or 9:30 PM on 10-hour days, when it uses your reading time). After re-studying, retake — you get fresh questions where possible.</li>
         <li><b>Read before answering.</b> Answer buttons unlock after {READ_DELAY_SEC} seconds — practice against quick conclusions.</li>
         <li><b>Writing blocks</b> (goals, STAR stories, course notes) need at least {REFLECT_MIN_CHARS} characters in your own words instead of a quiz.</li>
         <li><b>Spaced repetition.</b> A 30-min review every day pulls the topics you studied {SR_INTERVALS.join(', ')} days ago, plus any module under 75% accuracy.</li>
         <li><b>Sunday surprise test.</b> 20 questions from the week, then feedback: what went right, what went wrong and why, discipline stats and next steps. Then a weak-topic block on your worst module.</li>
         <li><b>XP.</b> First-try pass {XP.learnFirstTry}, retake pass {XP.learnRetake}, review {XP.review}, weak-topic {XP.weak}, writing {XP.reflect}, perfect day +{XP.perfectDay}, {XP.perTestCorrect} per correct test answer, {XP.habit} per habit, {XP.water8} for 8 glasses of water.</li>
+        <li><b>Daily warm-up.</b> Every day starts with 30 minutes: 10 min writing yesterday’s learning from memory, then 20 min of spoken English (record a 2-minute answer to the day’s interview question, play it back, rate yourself, read aloud).</li>
+        <li><b>3 questions before solving.</b> Every DSA, system design and LLD block starts with: write 3 clarifying questions and 2 possible approaches before you solve.</li>
+        <li><b>Missed day → recovery.</b> If any block of yesterday was not done on the day, today gets a required {RECOVERY_MIN}-min recovery block with a quiz on what you missed. Today does not count for your streak until you pass it.</li>
         <li><b>No skipping ahead.</b> Future days are locked. Missed days can still be completed (marked late) but break the streak.</li>
+        <li><b>Review week (Days 31–35).</b> Topics from Days 1–5 come back on their exact 30-day date; every track gets one sweep with a mixed quiz; the last AWS, Claude Agent SDK and RAG topics are covered here.</li>
       </ol>
       <h3>Your data</h3>
       <p className="muted">Progress is saved in this browser only. Export a backup every Sunday.</p>

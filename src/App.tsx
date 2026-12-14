@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react'
 import { useStore } from './lib/store.ts'
 import { today, totalXp, level, streak, dayNumber, fmtDate } from './lib/game.ts'
+import { LAST_DAY } from './data/index.ts'
 import { DayView } from './components/DayView.tsx'
 import { Tests } from './components/Tests.tsx'
 import { PlanView, Dashboard, Journal, Guide } from './components/Pages.tsx'
@@ -39,7 +40,7 @@ export default function App() {
       </nav>
 
       {n < 1 && <div className="banner">The plan starts on {fmtDate(1)}.</div>}
-      {n > 30 && <div className="banner">30 days complete. Review your feedback and plan the next 30 days.</div>}
+      {n > LAST_DAY && <div className="banner">All {LAST_DAY} days complete. Review your feedback and plan the next 30 days.</div>}
 
       <main>
         {view === 'today' && (
@@ -47,7 +48,7 @@ export default function App() {
             <div className="daynav">
               <button disabled={day <= 1} onClick={() => setDay(day - 1)}>← {day > 1 ? `Day ${day - 1}` : "Previous"}</button>
               <button onClick={() => setDay(today())}>Today</button>
-              <button disabled={day >= 30} onClick={() => setDay(day + 1)}>{day < 30 ? `Day ${day + 1}` : "Next"} →</button>
+              <button disabled={day >= LAST_DAY} onClick={() => setDay(day + 1)}>{day < LAST_DAY ? `Day ${day + 1}` : "Next"} →</button>
             </div>
             <DayView key={day} day={day} onGo={v => setView(v as View)} toast={toast} />
           </>

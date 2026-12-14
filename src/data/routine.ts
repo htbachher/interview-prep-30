@@ -14,13 +14,15 @@ export const EVENING_WALK: LifeBlock = { start: '16:30', end: '17:30', title: 'E
 export const DINNER: LifeBlock = { start: '19:30', end: '20:30', title: 'Dinner + family time', note: 'No arguments at the table — use STOP if triggered.' }
 export const NIGHT: LifeBlock[] = [
   { start: '21:30', end: '22:00', title: 'Read a book (30 min)', note: 'Paper book, not phone.' },
-  { start: '22:00', end: '22:20', title: 'Journal: wins, anger/impulse log, focus score, plan tomorrow' },
+  { start: '22:00', end: '22:20', title: 'Journal: went well / didn’t / one improvement, wins, anger log, focus score' },
   { start: '22:20', end: '22:30', title: 'Wind down — lights out by 10:30 PM' },
 ]
-/** Stretch zone: re-study blocks created by failed quizzes start here. */
+/** Stretch zone: re-study blocks created by failed quizzes start here (9:30 PM on days that use the evening study block). */
 export const STRETCH_START = '20:30'
+export const STRETCH_START_LATE = '21:30'
 
-export const WINDOWS: [string, string][] = [['08:30', '12:30'], ['13:30', '16:30'], ['17:30', '19:30']]
+/** Study windows. The last one (8:30–9:30 PM) is used only on days longer than 9 hours. */
+export const WINDOWS: [string, string][] = [['08:30', '12:30'], ['13:30', '16:30'], ['17:30', '19:30'], ['20:30', '21:30']]
 
 export const toMin = (t: string) => { const [h, m] = t.split(':').map(Number); return h * 60 + m }
 export const toHHMM = (n: number) => `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`
@@ -37,7 +39,8 @@ export interface Placed { index: number; start: string; end: string }
  * Returns null if the day does not fit.
  */
 export function packDay(slots: Slot[]): Placed[] | null {
-  const remaining = slots.map((s, i) => ({ i, min: s.min as number }))
+  const order = slots.map((s, i) => ({ i, min: s.min as number, early: !!s.early }))
+  const remaining = [...order.filter(r => r.early), ...order.filter(r => !r.early)]
   const out: Placed[] = []
   for (const [ws, we] of WINDOWS) {
     let t = toMin(ws)
@@ -65,3 +68,9 @@ export const BREAK_IDEAS = [
   'Stretch hamstrings and back for 2 minutes',
   'Box breathing: 4-4-4-4, five rounds',
 ]
+
+/** When tonight's stretch zone starts: after the evening study block if the day uses it. */
+export function stretchStart(slots: Slot[]): string {
+  const placed = packDay(slots)
+  return placed?.some(p => toMin(p.start) >= toMin('20:30')) ? STRETCH_START_LATE : STRETCH_START
+}

@@ -6,7 +6,7 @@ import { packDay } from '../src/data/routine.ts'
 let errors = 0
 const err = (m: string) => { errors++; console.error('✗', m) }
 
-if (PLAN.length !== 30) err(`plan has ${PLAN.length} days, expected 30`)
+if (PLAN.length !== 35) err(`plan has ${PLAN.length} days, expected 35`)
 let total = 0
 for (const d of PLAN) {
   const mins = d.slots.reduce((a, s) => a + s.min, 0)
@@ -34,6 +34,12 @@ const used = new Set(PLAN.flatMap(d => d.slots.filter(s => s.m).flatMap(s => mod
 for (const id of Object.keys(MODULES)) if (!used.has(id)) err(`module ${id} is never scheduled`)
 
 const qCount = Object.values(MODULES).reduce((a, m) => a + m.qs.length, 0)
-console.log(`30 days · ${total / 60} study hours · ${Object.keys(MODULES).length} modules · ${qCount} questions`)
+console.log(`${PLAN.length} days · ${total / 60} study hours · ${Object.keys(MODULES).length} modules · ${qCount} questions`)
 console.log('Hours per day:', PLAN.map(d => d.hours).join(' '))
 if (errors) { console.error(`${errors} problem(s)`); process.exit(1) } else console.log('✓ plan is valid')
+// Every day must have exactly one early warm-up block, and day numbers must be 1..N in order.
+PLAN.forEach((d, i) => {
+  if (d.day !== i + 1) err(`day at position ${i} is numbered ${d.day}`)
+  if (d.slots.filter(s => s.early).length !== 1) err(`day ${d.day}: expected one warm-up block`)
+})
+if (errors) process.exit(1)

@@ -6,13 +6,13 @@ import { packDay, fmt12 } from '../src/data/routine.ts'
 const [y, m, d] = START_DATE.split('-').map(Number)
 const date = (n: number) => new Date(y, m - 1, d + n - 1).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' })
 
-let md = `# 30-Day Roadmap\n\n_Generated from \`src/data/plan.ts\` — run \`npm run roadmap\` after editing the plan._\n\n`
+let md = `# 30-Day Roadmap + Review Week (35 days)\n\n_Generated from \`src/data/plan.ts\` — run \`npm run roadmap\` after editing the plan._\n\n`
 md += `| Day | Date | Theme | Study hours |\n|---|---|---|---|\n`
 for (const day of PLAN) md += `| ${day.day} | ${date(day.day)} | ${day.theme} | ${day.hours} |\n`
 md += `\n**Total: ${PLAN.reduce((a, x) => a + x.hours, 0)} focused study hours.**\n`
 
 for (const day of PLAN) {
-  if (day.day % 7 === 1) md += `\n---\n\n## ${day.day > 28 ? 'Final days' : `Week ${Math.ceil(day.day / 7)}`}\n`
+  if (day.day % 7 === 1 && day.day <= 29) md += `\n---\n\n## ${day.day > 28 ? 'Final days & review week' : `Week ${Math.ceil(day.day / 7)}`}\n`
   md += `\n### Day ${day.day} — ${date(day.day)} — ${day.theme} (${day.hours} h)\n\n`
   const placed = packDay(day.slots)!.sort((a, b) => a.start.localeCompare(b.start))
   for (const p of placed) {

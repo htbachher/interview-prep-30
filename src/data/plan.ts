@@ -8,7 +8,7 @@ const L = (track: Track, m: string, title: string, min: Slot['min'], tasks: stri
 const R = (track: Track, title: string, min: Slot['min'], prompt: string, tasks: string[] = []): Slot =>
   ({ track, kind: 'reflect', title, min, prompt, tasks })
 const SR: Slot = {
-  track: 'review', kind: 'review', title: 'Spaced review (1-3-7-14)', min: 30,
+  track: 'review', kind: 'review', title: 'Spaced review (1-3-7-14-30)', min: 30,
   tasks: ['Close notes. For each due topic, write down from memory the 3 key ideas (active recall)', 'Open notes, correct what you missed in a different colour', 'Take the review quiz'],
 }
 const sunday = (week: number, extra: Slot[] = [], weakMin: Slot['min'] = 60): Slot[] => [
@@ -22,7 +22,7 @@ const sunday = (week: number, extra: Slot[] = [], weakMin: Slot['min'] = 60): Sl
 
 const GOAL_PROMPT = 'Write your 30-day outcome: target role, 10 target companies, target CTC, and what "Top 1%" means to you in measurable terms.'
 
-export const PLAN: Day[] = [
+const BASE: Day[] = [
   // ───────────── WEEK 1 — Reboot & foundations ─────────────
   { day: 1, theme: 'Reboot: goals, foundations, first wins', hours: 5, slots: [
     R('plan', 'Define goals & goal-based steps', 60, GOAL_PROMPT, ['List 10 target companies (product/GCC) and the role level at each', 'Write 3 weekly milestones for the next 4 weeks', 'Put the goal sheet where you can see it every morning']),
@@ -317,3 +317,156 @@ export const PLAN: Day[] = [
     L('eng', 'eng-communication', 'English: final check', 30, ['Explain your best project in 2 minutes, recorded']),
   ]},
 ]
+
+// ═══════════════ Additions (v2): AWS, Principles & Patterns, Claude Agent SDK, RAG, drills ═══════════════
+// New blocks are appended to each day so that saved progress (keyed by block position) stays valid.
+// The warm-up is marked `early` so it is placed first in the morning.
+
+/** Planned hours per day, Days 1–35 (steeper ramp: 6 h → 10 h from Day 19; Sundays 4.5–6 h; review days 4.5 h). */
+export const HOURS = [
+  6, 6, 6.5, 6.5, 7, 7, 4.5,
+  7.5, 7.5, 8, 8, 8.5, 8.5, 5,
+  9, 9, 9.5, 9.5, 10, 10, 5.5,
+  10, 10, 10, 10, 10, 10, 6,
+  10, 10, 4.5, 4.5, 4.5, 4.5, 4.5,
+]
+
+/** One spoken-English question per day for the warm-up. */
+export const SPEAKING = [
+  'Tell me about yourself.',
+  'Describe your last product and your role in it.',
+  'Why are you looking for a new role now?',
+  'What is the hardest technical problem you have solved?',
+  'Tell me about a production incident you handled.',
+  'How do you mentor junior engineers?',
+  'Explain caching to a non-technical manager.',
+  'Describe a time you disagreed with your manager.',
+  'What does a Staff Engineer do differently from a Tech Lead?',
+  'How did you improve the performance of a system?',
+  'Explain RAG in simple words.',
+  'Tell me about a decision you made with incomplete information.',
+  'How do you handle pressure and tight deadlines?',
+  'What did you learn from a failed project?',
+  'How would you design a claims platform for 10x growth?',
+  'Explain what an MCP server is and why it is useful.',
+  'How do you keep your technical skills current?',
+  'Describe a time you influenced a team without authority.',
+  'What are your strengths and one real weakness?',
+  'Walk me through your AI project in two minutes.',
+  'How do you decide between Azure and AWS for a design?',
+  'Tell me about a time you delivered bad news to stakeholders.',
+  'How do you make sure code quality stays high in a team?',
+  'Explain eventual consistency with a real example.',
+  'Why should we hire you?',
+  'Describe how you handle conflict in a team.',
+  'What would you do in your first 90 days here?',
+  'How do you prioritise when everything is urgent?',
+  'Tell me about a time you had to learn something fast.',
+  'Where do you see yourself in three years?',
+  'What did these 30 days of preparation change for you?',
+  'Explain SOLID with one example from your work.',
+  'How would you explain DynamoDB vs Cosmos DB?',
+  'Describe an agent you built and how it uses subagents.',
+  'What questions do you have for us? (ask 3 strong questions)',
+]
+
+const warmup = (day: number): Slot => ({
+  track: 'warm', kind: 'reflect', early: true, min: 30,
+  title: 'Warm-up: recall (10 min) + spoken English (20 min)',
+  prompt: `Recall: ${day === 1 ? 'from memory, list the main skills and courses you have already completed in your career.' : `without notes, write what you learned on Day ${day - 1} — key ideas, then check your notes and mark what you missed.`} Speaking: answer aloud "${SPEAKING[(day - 1) % SPEAKING.length]}" — record 2 minutes, play it back, rate fluency, fillers and clarity (1–5). Write your ratings and one fix here.`,
+  tasks: ['10 min: write yesterday’s learning from memory (no notes), then check', '20 min: record a 2-min answer to today’s question, play back, rate yourself, then read aloud for 5 min', 'Note: fillers counted, one phrase to improve'],
+})
+
+const TRIGGER = R('eq', 'Weekly trigger review (anger & impulsiveness)', 30,
+  'Read this week’s anger/impulse log and "paused before reacting" checks. Which trigger came up most? What did you do, what will you do next time, and what is your one trigger to work on this week?',
+  ['Open the Journal tab and read 7 days of anger/impulse notes', 'Count the days you paused before reacting', 'Pick one trigger and one concrete response for next week'])
+
+const RULE = 'Before solving: write 3 clarifying questions + 2 possible approaches (no jumping to a conclusion)'
+const withRule = (s: Slot): Slot =>
+  s.kind === 'learn' && ['dsa', 'sd', 'lld'].includes(s.track) ? { ...s, tasks: [RULE, ...s.tasks] } : s
+
+/** New 30-min topic blocks for Days 1–30. */
+const EXTRA: Record<number, Slot[]> = {
+  1: [L('pat', 'pat-principles', 'Principles: DRY, KISS, YAGNI', 30, ['What DRY really means (knowledge, not text)', 'KISS and YAGNI with one example each from your past code', 'Write 3 places in old code where you over-engineered or duplicated'])],
+  2: [L('pat', 'pat-principles', 'Principles: SoC, Law of Demeter, composition', 30, ['Separation of concerns, "tell, don’t ask"', 'Law of Demeter — spot a.B().C().D() chains', 'Composition over inheritance: rewrite one inheritance example in C#'])],
+  3: [L('pat', 'pat-solid', 'SOLID in C#: S and O', 30, ['SRP: split a PolicyService that rates, emails and renders PDFs', 'OCP: replace a switch with IPremiumRule implementations', 'Write the C# code'])],
+  4: [L('pat', 'pat-solid', 'SOLID in C#: L, I and D', 30, ['LSP: Square/Rectangle and NotSupportedException smells', 'ISP: split a fat IRepository', 'DIP vs DI with ASP.NET Core'])],
+  5: [L('pat', 'pat-creational', 'Patterns: Singleton & Factory Method (C#)', 30, ['Singleton with Lazy<T> vs a DI singleton', 'Factory Method: CreateClaimProcessor per product line', 'When not to use Singleton'])],
+  6: [L('pat', 'pat-creational', 'Patterns: Abstract Factory & Builder (C#)', 30, ['Abstract Factory: cloud client family (storage, queue, secrets)', 'Builder for an InsurancePolicy with optional riders', 'Compare with WebApplication.CreateBuilder'])],
+  7: [TRIGGER],
+  8: [L('pat', 'pat-structural', 'Patterns: Adapter & Facade (C#)', 30, ['Adapter: wrap a legacy payment client behind IPaymentGateway', 'Facade: one ClaimSubmissionService over 5 services', 'Adapter vs Facade in one sentence'])],
+  9: [L('aws', 'aws-compute', 'AWS: global infra & Azure ↔ AWS map', 30, ['Regions, AZs, edge locations', 'Make a 2-column Azure ↔ AWS service map (compute, storage, data, messaging, identity, network)', 'Keep it in your learning notes'])],
+  10: [L('pat', 'pat-structural', 'Patterns: Decorator & Proxy (C#)', 30, ['Decorator: CachedPolicyRepository wrapping IPolicyRepository', 'Proxy: lazy-loading / protection proxy', 'DelegatingHandler as a decorator chain'])],
+  11: [L('ai', 'ai-rag-search', 'Azure AI Search for RAG: index & vectors', 30, ['Create a search index with a vector field and metadata fields', 'Load your Project 1 chunks into it', 'Run a pure vector query and a keyword query; compare'])],
+  12: [L('pat', 'pat-behavioral', 'Patterns: Strategy & State (C#)', 30, ['Strategy: IPremiumCalculator per product', 'State: claim lifecycle classes with transitions', 'Strategy vs State — who switches?'])],
+  13: [L('aws', 'aws-compute', 'AWS compute: EC2, Auto Scaling, ECS/Fargate', 30, ['EC2 purchase options (on-demand, reserved, spot)', 'Auto Scaling group behind an ALB across AZs', 'ECS on Fargate vs Azure Container Apps'])],
+  14: [TRIGGER],
+  15: [L('aws', 'aws-dynamodb', 'DynamoDB: tables, keys, capacity', 30, ['Partition key vs partition + sort key', 'Query vs Scan; item size limit', 'On-demand vs provisioned — compare with Cosmos DB RU/s'])],
+  16: [L('aws', 'aws-dynamodb', 'DynamoDB: GSI, LSI, consistency', 30, ['GSI vs LSI rules', 'Eventual vs strong reads', 'Hot partitions and how to avoid them'])],
+  17: [L('aws', 'aws-dynamodb', 'DynamoDB: single-table design for claims', 30, ['List access patterns for policies + claims', 'Design PK/SK and one GSI', 'Compare with your Cosmos DB model from Day 15'])],
+  18: [L('pat', 'pat-behavioral', 'Patterns: Observer & Command (C#)', 30, ['Observer with C# events and unsubscribe rules', 'Command with Execute/Undo', 'Map to pub/sub and MediatR'])],
+  19: [L('aws', 'aws-compute', 'AWS Lambda deep dive', 30, ['Triggers, 15-min limit, cold starts', 'Reserved vs provisioned concurrency', 'Lambda vs Azure Functions'])],
+  20: [L('ai', 'ai-claude-sdk', 'Claude Agent SDK: first agent', 30, ['Read the Agent SDK overview (code.claude.com/docs/en/agent-sdk)', 'Install the SDK and run query() with a simple prompt', 'Note how it differs from Semantic Kernel'])],
+  21: [TRIGGER],
+  22: [L('ai', 'ai-claude-sdk', 'Claude Agent SDK: tools, permissions, hooks', 30, ['Allowed tools and permission modes', 'Add a hook that logs every tool call', 'Block one risky action with a hook'])],
+  23: [L('ai', 'ai-rag-search', 'Hybrid search + semantic ranker hands-on', 30, ['Turn on hybrid (BM25 + vector) for your index', 'Add the semantic ranker', 'Compare top-3 results for your 5 eval questions'])],
+  24: [L('ai', 'ai-claude-sdk', 'Claude Agent SDK: custom tools via MCP', 30, ['Expose one custom tool through an in-process MCP server', 'Allow it in options and call it from a prompt', 'Log the tool input/output'])],
+  25: [L('aws', 'aws-dynamodb', 'DynamoDB: streams, TTL, transactions, DAX', 30, ['Streams → Lambda vs Cosmos DB change feed', 'TTL for expiring data, transactions, DAX', 'One-page DynamoDB vs Cosmos DB comparison'])],
+  26: [L('pat', 'mix:pat', 'Refactoring kata: principles + patterns', 30, ['Take a messy 100-line C# class (or old code)', 'Apply SRP, OCP and one pattern', 'Write before/after notes'])],
+  27: [L('ai', 'ai-claude-sdk', 'Claude Agent SDK: subagents', 30, ['Define 2 subagents (e.g. policy-checker, reviewer) with their own prompts and tools', 'Let the main agent delegate to them', 'Compare with your SK multi-agent Project 3'])],
+  28: [TRIGGER],
+  29: [L('aws', 'aws-s3', 'AWS S3: classes, lifecycle, consistency', 30, ['Storage classes and lifecycle rules', 'Strong consistency, versioning, durability', 'Map to Azure Blob tiers'])],
+  30: [L('aws', 'aws-s3', 'AWS S3: security, presigned URLs, events', 30, ['Block Public Access, bucket policies', 'Presigned URLs vs Azure SAS', 'S3 events → Lambda/SQS'])],
+}
+
+const sweep = (track: Track, label: string, min: Slot['min']): Slot =>
+  L(track, `mix:${track}`, `30-day sweep: ${label}`, min, ['List every module of this track from memory', 'Open your learning-notes files for the track and fill gaps', 'Take the mixed quiz'])
+const WEAK: Slot = { track: 'review', kind: 'weak', title: 'Weak-topic re-study', min: 60, tasks: ['The app picks your weakest module overall', 'Re-study it from your notes', 'Pass its quiz'] }
+
+/** Review days 31–35: 30-day revisit + a sweep of every track + the remaining new topics. */
+const REVIEW_DAYS: Day[] = [
+  { day: 31, theme: 'Review week: DSA & patterns sweep, AWS messaging', hours: 4.5, light: true, slots: [
+    SR,
+    L('aws', 'aws-messaging', 'AWS messaging: SQS, SNS, EventBridge, Kinesis', 60, ['SQS visibility timeout, DLQ, Standard vs FIFO', 'SNS fan-out, EventBridge rules, Kinesis', 'Map each to Service Bus / Event Grid / Event Hubs']),
+    L('pat', 'mix:pat', 'Patterns interview Q&A aloud', 30, ['Explain SOLID + 6 patterns aloud with C# examples', 'Record and review one answer']),
+    sweep('dsa', 'DSA', 90),
+    sweep('pat', 'Principles & Patterns', 30),
+  ]},
+  { day: 32, theme: 'Review week: system design & LLD sweep, AWS IAM', hours: 4.5, light: true, slots: [
+    SR,
+    L('aws', 'aws-iam-api', 'AWS IAM, API Gateway & Cognito', 60, ['Roles vs users, policy evaluation, SCPs', 'API Gateway auth options', 'Cognito vs Entra External ID']),
+    sweep('sd', 'System Design', 60),
+    sweep('lld', 'LLD', 30),
+    WEAK,
+  ]},
+  { day: 33, theme: 'Review week: .NET, Azure & AWS sweep, AWS networking', hours: 4.5, light: true, slots: [
+    SR,
+    L('aws', 'aws-vpc', 'AWS networking: VPC, ELB, Route 53, CloudFront', 60, ['Public/private subnets, NAT, SG vs NACL', 'ALB vs NLB, Route 53 policies, CloudFront', 'VPC endpoints vs Azure Private Endpoints']),
+    sweep('net', '.NET', 30),
+    sweep('az', 'Azure', 30),
+    sweep('aws', 'AWS', 30),
+    WEAK,
+  ]},
+  { day: 34, theme: 'Review week: AI, React, behavioral sweep, Claude Agent SDK + MCP', hours: 4.5, light: true, slots: [
+    SR,
+    L('ai', 'ai-claude-sdk', 'Claude Agent SDK + your C# MCP server', 60, ['Connect your C# MCP server (Project 2) to an Agent SDK agent', 'Orchestrator + 2 subagents run claims triage end to end', 'Add the result to your Project 3 README']),
+    sweep('ai', 'AI / Agents / MCP', 60),
+    sweep('react', 'React', 30),
+    sweep('beh', 'Behavioral', 30),
+    sweep('eng', 'English', 30),
+  ]},
+  { day: 35, theme: 'Review week: RAG evaluation, AWS design, close', hours: 4.5, light: true, slots: [
+    SR,
+    L('ai', 'ai-rag-search', 'RAG evaluation & failure modes', 60, ['Measure recall@k and groundedness on your eval set', 'Fix one retrieval failure (chunking, hybrid, filters)', 'Write results in your Project 1 README']),
+    L('aws', 'mix:aws', 'Design the claims platform on AWS', 30, ['Redraw your Azure design with AWS services', 'Note 3 differences that matter in an interview']),
+    sweep('eq', 'EQ & Resilience', 30),
+    WEAK,
+    R('plan', 'Close the 35 days', 30, 'What stuck, what still slips, which topics you will keep revising weekly, and your application plan for the next 2 weeks.'),
+  ]},
+]
+
+export const PLAN: Day[] = [...BASE, ...REVIEW_DAYS].map(d => ({
+  ...d,
+  hours: HOURS[d.day - 1],
+  slots: [...d.slots.map(withRule), ...(EXTRA[d.day] ?? []), warmup(d.day)],
+}))

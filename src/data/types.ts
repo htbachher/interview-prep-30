@@ -1,6 +1,6 @@
 export type Track =
-  | 'dsa' | 'sd' | 'lld' | 'net' | 'az' | 'react' | 'ai'
-  | 'beh' | 'eng' | 'eq' | 'proj' | 'plan' | 'review' | 'test'
+  | 'dsa' | 'sd' | 'lld' | 'pat' | 'net' | 'az' | 'aws' | 'react' | 'ai'
+  | 'beh' | 'eng' | 'eq' | 'warm' | 'proj' | 'plan' | 'review' | 'test'
 
 /** [question, options, index of correct option, short explanation] */
 export type Question = [string, string[], number, string]
@@ -9,7 +9,7 @@ export type Question = [string, string[], number, string]
  * kind:
  *  learn   – study block, quiz-gated (5 MCQs, need 4)
  *  reflect – writing block (min 150 chars), no quiz (for things only you know: your stories, your courses)
- *  review  – spaced-repetition block; modules picked automatically (1-3-7-14 day rule + weak modules)
+ *  review  – spaced-repetition block; modules picked automatically (1-3-7-14-30 day rule + weak modules)
  *  weak    – re-study of this week's weakest module, quiz-gated
  *  test    – weekly surprise test (20 MCQs from this week's modules)
  *  final   – final assessment (40 MCQs from everything)
@@ -26,6 +26,8 @@ export interface Slot {
   tasks: string[]
   /** for reflect blocks: what to write */
   prompt?: string
+  /** placed first in the day (the morning warm-up) */
+  early?: boolean
 }
 
 export interface Day {

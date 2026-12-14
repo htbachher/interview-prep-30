@@ -26,7 +26,7 @@ function Feedback({ s, k }: { s: State; k: string }) {
   const t = s.tests[k]
   const pct = Math.round((t.score / t.items.length) * 100)
   const week = k === 'final' ? null : Number(k.slice(1))
-  const days = PLAN.filter(d => (week ? weekOf(d.day) === week : true))
+  const days = PLAN.filter(d => (week ? weekOf(d.day) === week : d.day <= 30))
 
   const byModule: Record<string, { name: string; track: string; right: number; total: number }> = {}
   for (const it of t.items) {

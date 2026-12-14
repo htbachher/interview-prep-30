@@ -1,4 +1,4 @@
-import { PLAN, START_DATE, MODULES, modulesFor, qid, learnedModules, weekModules, weekOf, slotKey, dayOf } from '../data/index.ts'
+import { PLAN, START_DATE, MODULES, modulesFor, qid, learnedModules, weekModules, weekOf, slotKey, dayOf, LAST_DAY, modulesUpTo } from '../data/index.ts'
 import type { Slot } from '../data/types.ts'
 import { getState, setState, now, type State, type TestItem } from './store.ts'
 
@@ -11,7 +11,9 @@ export const FINAL_SIZE = 40
 export const REFLECT_MIN_CHARS = 150
 /** Answer buttons unlock after this many seconds — a nudge against quick conclusions. */
 export const READ_DELAY_SEC = 3
-export const SR_INTERVALS = [1, 3, 7, 14]
+export const SR_INTERVALS = [1, 3, 7, 14, 30]
+/** Minutes for the next-day recovery block after a missed day. */
+export const RECOVERY_MIN = 30
 
 export const XP = { learnFirstTry: 50, learnRetake: 30, review: 40, weak: 50, reflect: 30, perfectDay: 100, perTestCorrect: 5, habit: 5, water8: 10 }
 
@@ -31,7 +33,7 @@ export function dateOfDay(n: number): Date {
   return new Date(y, m - 1, d + n - 1)
 }
 export const fmtDate = (n: number) => dateOfDay(n).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
-export const today = () => Math.max(1, Math.min(30, dayNumber()))
+export const today = () => Math.max(1, Math.min(LAST_DAY, dayNumber()))
 
 // ── Accuracy & spaced repetition ───────────────────────────────
 export function questionStats(s: State = getState()) {
@@ -57,7 +59,7 @@ export function moduleAccuracy(s: State = getState()) {
   return acc
 }
 
-/** Modules due for spaced review on a day: studied 1, 3, 7, 14 days ago + up to 2 weak modules. */
+/** Modules due for spaced review on a day: studied 1, 3, 7, 14, 30 days ago + up to 2 weak modules. */
 export function reviewModules(day: number): { due: { m: string; ago: number }[]; weak: string[] } {
   const due: { m: string; ago: number }[] = []
   const seen = new Set<string>()
@@ -73,7 +75,7 @@ export function reviewModules(day: number): { due: { m: string; ago: number }[];
 
 /** Weakest module this week (or overall on the final day). */
 export function weakestModule(day: number): string | null {
-  const pool = day >= 29 ? Object.keys(MODULES) : weekModules(weekOf(day))
+  const pool = day >= 29 ? modulesUpTo(day) : weekModules(weekOf(day))
   const acc = moduleAccuracy()
   const scored = pool.filter(m => acc[m]?.seen >= 3).sort((a, b) => acc[a].pct - acc[b].pct)
   if (scored.length) return scored[0]
@@ -118,8 +120,7 @@ function addXp(s: State, day: number, amount: number, reason: string): State {
 }
 
 function afterSlotDone(s: State, day: number): State {
-  const d = dayOf(day)!
-  const all = d.slots.every((_, i) => s.slots[slotKey(day, i)]?.status === 'done')
+  const all = dayComplete(s, day)
   const already = s.xp.some(e => e.day === day && e.reason === 'Perfect day')
   return all && !already ? addXp(s, day, XP.perfectDay, 'Perfect day') : s
 }
@@ -143,6 +144,43 @@ export function recordQuiz(day: number, index: number, qids: string[], correct: 
       n.slots = { ...n.slots, [key]: { status: 'failed', attempts } }
       n.stretches = [...n.stretches, { id: `${key}-${attempts}`, slotKey: key, day, status: 'open', createdAt: now() }]
     }
+    return n
+  })
+  return passed
+}
+
+// ── Missed-day recovery ────────────────────────────────────────
+/**
+ * A day counts as missed when any of its blocks was not done on that day (still open, or done late).
+ * The next day then gets a required 30-min recovery block with a quiz on what was missed.
+ */
+export function recoveryFor(s: State, day: number): { missedDay: number; missed: string[]; modules: string[] } | null {
+  const prev = day - 1
+  const pd = dayOf(prev)
+  if (!pd) return null
+  const missedIdx = pd.slots.map((_, i) => i).filter(i => { const x = s.slots[slotKey(prev, i)]; return !x || x.status !== 'done' || x.late })
+  if (!missedIdx.length) return null
+  const mods = new Set<string>()
+  for (const i of missedIdx) {
+    const sl = pd.slots[i]
+    if (sl.kind === 'learn' && sl.m) modulesFor(sl.m).forEach(m => mods.add(m))
+  }
+  let modules = [...mods]
+  if (!modules.length) modules = learnedModules(prev)
+  if (!modules.length) modules = weekModules(weekOf(prev))
+  return { missedDay: prev, missed: missedIdx.map(i => pd.slots[i].title), modules }
+}
+
+export function recordRecovery(day: number, qids: string[], correct: boolean[]) {
+  const passed = correct.filter(Boolean).length >= QUIZ_PASS
+  setState(s => {
+    const prev = s.recovery?.[day]
+    let n: State = {
+      ...s,
+      quizzes: [...s.quizzes, { ts: now(), day, key: `rec-${day}`, qids, correct, passed }],
+      recovery: { ...(s.recovery ?? {}), [day]: { status: passed ? 'done' : 'failed', attempts: (prev?.attempts ?? 0) + 1 } },
+    }
+    if (passed) n = afterSlotDone(n, day)
     return n
   })
   return passed
@@ -183,6 +221,7 @@ export const HABITS: { id: string; label: string; hint?: string }[] = [
   { id: 'noCheeseBread', label: 'No cheese, no bread' },
   { id: 'read', label: 'Read a book 30 min' },
   { id: 'calm', label: 'Calm day — no fights, used STOP when triggered' },
+  { id: 'pause', label: 'Paused before reacting (anger / impulse) every time today' },
   { id: 'deepWork', label: 'Phone away in every study block' },
   { id: 'journal', label: 'Journal written' },
   { id: 'sleep', label: 'Lights out by 10:30 PM' },
@@ -215,9 +254,10 @@ export function level(xp: number) {
 
 export const dayComplete = (s: State, day: number) =>
   !!dayOf(day) && dayOf(day)!.slots.every((_, i) => s.slots[slotKey(day, i)]?.status === 'done')
+  && (!recoveryFor(s, day) || s.recovery?.[day]?.status === 'done')
 
 export function streak(s: State = getState()) {
-  let d = Math.min(30, dayNumber())
+  let d = Math.min(LAST_DAY, dayNumber())
   if (d < 1) return 0
   if (!dayComplete(s, d)) d-- // today still in progress
   let n = 0
@@ -237,7 +277,7 @@ export const BADGES: { id: string; icon: string; name: string; desc: string; tes
   { id: 'streak7', icon: '⚡', name: 'Unstoppable', desc: '7-day streak', test: s => bestStreak(s) >= 7 },
   { id: 'streak14', icon: '🛡️', name: 'Iron Discipline', desc: '14-day streak', test: s => bestStreak(s) >= 14 },
   { id: 'comeback', icon: '💪', name: 'Comeback', desc: 'Pass a quiz you failed earlier', test: s => Object.values(s.slots).some(x => x.status === 'done' && x.attempts > 1) },
-  { id: 'memory', icon: '🧠', name: 'Memory Master', desc: 'Pass 10 spaced reviews', test: s => s.quizzes.filter(q => q.passed && dayOf(q.day)?.slots[Number(q.key.split('-')[1])]?.kind === 'review').length >= 10 },
+  { id: 'memory', icon: '🧠', name: 'Memory Master', desc: 'Pass 10 spaced reviews', test: s => s.quizzes.filter(q => q.passed && !q.key.startsWith('rec-') && dayOf(q.day)?.slots[Number(q.key.split('-')[1])]?.kind === 'review').length >= 10 },
   { id: 'sharp', icon: '🎯', name: 'Sharp Shooter', desc: '90%+ in a weekly surprise test', test: s => Object.entries(s.tests).some(([k, t]) => k !== 'final' && t.score >= 18) },
   { id: 'hydrated', icon: '💧', name: 'Hydrated', desc: '8 glasses of water on 7 days', test: s => Object.values(s.habits).filter(h => h.water >= 8).length >= 7 },
   { id: 'calm', icon: '🕊️', name: 'Calm Mind', desc: '7 calm days (no fights)', test: s => Object.values(s.habits).filter(h => h.calm === true).length >= 7 },
@@ -251,7 +291,7 @@ export const BADGES: { id: string; icon: string; name: string; desc: string; tes
 
 function passedAll(s: State, track: string) {
   const passed = new Set<string>()
-  for (const q of s.quizzes) if (q.passed) {
+  for (const q of s.quizzes) if (q.passed && !q.key.startsWith('rec-')) {
     const [d, i] = q.key.split('-').map(Number)
     const slot = dayOf(d)?.slots[i]
     if (slot?.kind === 'learn' && slot.m && !slot.m.startsWith('mix:')) passed.add(slot.m)

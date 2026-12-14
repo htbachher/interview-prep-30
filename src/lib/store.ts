@@ -7,7 +7,8 @@ export interface TestItem { qid: string; chosen: number; correct: boolean }
 export interface TestResult { ts: string; items: TestItem[]; score: number }
 export interface XpEvent { ts: string; day: number; amount: number; reason: string }
 export interface HabitDay { water: number; [habit: string]: number | boolean }
-export interface JournalDay { focus?: number; wins?: string; anger?: string; tomorrow?: string }
+export interface JournalDay { focus?: number; wins?: string; anger?: string; tomorrow?: string; wentWell?: string; didnt?: string; improve?: string }
+export interface RecoveryState { status: 'done' | 'failed'; attempts: number }
 
 export interface State {
   version: 1
@@ -20,10 +21,12 @@ export interface State {
   journal: Record<number, JournalDay>
   focusDone: number
   badges: Record<string, string> // id → unlocked at
+  /** next-day recovery blocks, keyed by the day they appear on */
+  recovery: Record<number, RecoveryState>
 }
 
 const KEY = 'top1prep.v1'
-const empty = (): State => ({ version: 1, slots: {}, stretches: [], quizzes: [], tests: {}, xp: [], habits: {}, journal: {}, focusDone: 0, badges: {} })
+const empty = (): State => ({ version: 1, slots: {}, stretches: [], quizzes: [], tests: {}, xp: [], habits: {}, journal: {}, focusDone: 0, badges: {}, recovery: {} })
 
 function load(): State {
   try {

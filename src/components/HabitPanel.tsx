@@ -31,6 +31,9 @@ export function HabitPanel({ day, locked }: { day: number; locked: boolean }) {
       <label className="small">Focus today (1–10)
         <input type="range" min={1} max={10} disabled={locked} value={j.focus ?? 5} onChange={e => setJ({ focus: Number(e.target.value) })} /> <b>{j.focus ?? '–'}</b>
       </label>
+      <textarea rows={2} disabled={locked} placeholder="What went well today?" value={j.wentWell ?? ''} onChange={e => setJ({ wentWell: e.target.value })} />
+      <textarea rows={2} disabled={locked} placeholder="What didn’t go well?" value={j.didnt ?? ''} onChange={e => setJ({ didnt: e.target.value })} />
+      <textarea rows={2} disabled={locked} placeholder="One improvement for tomorrow" value={j.improve ?? ''} onChange={e => setJ({ improve: e.target.value })} />
       <textarea rows={3} disabled={locked} placeholder="3 wins today (confidence log)" value={j.wins ?? ''} onChange={e => setJ({ wins: e.target.value })} />
       <textarea rows={3} disabled={locked} placeholder="Anger / impulsive moment? Trigger → what I did → what I’ll do next time" value={j.anger ?? ''} onChange={e => setJ({ anger: e.target.value })} />
       <textarea rows={2} disabled={locked} placeholder="Tomorrow’s first task" value={j.tomorrow ?? ''} onChange={e => setJ({ tomorrow: e.target.value })} />
