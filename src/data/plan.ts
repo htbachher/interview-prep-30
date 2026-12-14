@@ -1,7 +1,7 @@
 import type { Day, Slot, Track } from './types.ts'
 
-/** Day 1 = Monday 14 Dec 2026. Change here if you restart the plan. */
-export const START_DATE = '2026-12-14'
+/** Day 1 = Tuesday 15 Dec 2026. Change here if you restart the plan. */
+export const START_DATE = '2026-12-15'
 
 const L = (track: Track, m: string, title: string, min: Slot['min'], tasks: string[]): Slot =>
   ({ track, kind: 'learn', m, title, min, tasks })
@@ -322,7 +322,7 @@ const BASE: Day[] = [
 // New blocks are appended to each day so that saved progress (keyed by block position) stays valid.
 // The warm-up is marked `early` so it is placed first in the morning.
 
-/** Planned hours per day, Days 1–35 (steeper ramp: 6 h → 10 h from Day 19; Sundays 4.5–6 h; review days 4.5 h). */
+/** Planned hours per day by original day number, before the Sunday swap (steeper ramp: 6 h → 10 h; Sundays 4.5–6 h; review days 4.5 h). */
 export const HOURS = [
   6, 6, 6.5, 6.5, 7, 7, 4.5,
   7.5, 7.5, 8, 8, 8.5, 8.5, 5,
@@ -465,8 +465,18 @@ const REVIEW_DAYS: Day[] = [
   ]},
 ]
 
-export const PLAN: Day[] = [...BASE, ...REVIEW_DAYS].map(d => ({
-  ...d,
-  hours: HOURS[d.day - 1],
-  slots: [...d.slots.map(withRule), ...(EXTRA[d.day] ?? []), warmup(d.day)],
-}))
+/**
+ * The plan starts on a Tuesday, so each light test day is swapped with the day before it
+ * to keep it on a Sunday (Days 6, 13, 20, 27). Content, hours and extras move together.
+ */
+const SWAP: Record<number, number> = { 6: 7, 7: 6, 13: 14, 14: 13, 20: 21, 21: 20, 27: 28, 28: 27 }
+
+export const PLAN: Day[] = [...BASE, ...REVIEW_DAYS].map(d => {
+  const day = SWAP[d.day] ?? d.day
+  return {
+    ...d,
+    day,
+    hours: HOURS[d.day - 1],
+    slots: [...d.slots.map(withRule), ...(EXTRA[d.day] ?? []), warmup(day)],
+  }
+}).sort((a, b) => a.day - b.day)

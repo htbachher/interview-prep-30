@@ -60,7 +60,8 @@ export function getQuestion(id: string): { module: Module; q: Question } {
 
 export const dayOf = (n: number): Day | undefined => PLAN.find(d => d.day === n)
 export const slotKey = (day: number, i: number) => `${day}-${i}`
-export const weekOf = (day: number) => Math.min(5, Math.ceil(day / 7))
+/** Weeks end on the Sunday test days (6, 13, 20, 27): week 1 = Days 1–6, week 2 = 7–13, … week 5 = 28–35. */
+export const weekOf = (day: number) => Math.min(5, Math.ceil((day + 1) / 7))
 /** Number of days in the plan (30 + review days). */
 export const LAST_DAY = PLAN.length
 /** Last day of the main plan (final assessment). */

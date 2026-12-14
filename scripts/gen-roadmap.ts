@@ -1,6 +1,6 @@
 // Generates docs/ROADMAP.md from src/data/plan.ts. Run: npm run roadmap
 import { writeFileSync } from 'node:fs'
-import { PLAN, MODULES, TRACKS, START_DATE } from '../src/data/index.ts'
+import { PLAN, MODULES, TRACKS, START_DATE, weekOf } from '../src/data/index.ts'
 import { packDay, fmt12 } from '../src/data/routine.ts'
 
 const [y, m, d] = START_DATE.split('-').map(Number)
@@ -12,7 +12,7 @@ for (const day of PLAN) md += `| ${day.day} | ${date(day.day)} | ${day.theme} | 
 md += `\n**Total: ${PLAN.reduce((a, x) => a + x.hours, 0)} focused study hours.**\n`
 
 for (const day of PLAN) {
-  if (day.day % 7 === 1 && day.day <= 29) md += `\n---\n\n## ${day.day > 28 ? 'Final days & review week' : `Week ${Math.ceil(day.day / 7)}`}\n`
+  if (weekOf(day.day) !== weekOf(day.day - 1)) md += `\n---\n\n## ${weekOf(day.day) === 5 ? 'Final days & review week' : `Week ${weekOf(day.day)}`}\n`
   md += `\n### Day ${day.day} — ${date(day.day)} — ${day.theme} (${day.hours} h)\n\n`
   const placed = packDay(day.slots)!.sort((a, b) => a.start.localeCompare(b.start))
   for (const p of placed) {

@@ -4,49 +4,45 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
 
 | Day | Date | Theme | Study hours |
 |---|---|---|---|
-| 1 | Mon, 14 Dec | Reboot: goals, foundations, first wins | 6 |
-| 2 | Tue, 15 Dec | Hashing patterns & how .NET runs your code | 6 |
-| 3 | Wed, 16 Dec | Two pointers, estimation, async | 6.5 |
-| 4 | Thu, 17 Dec | Sliding window, SOLID, React effects | 6.5 |
-| 5 | Fri, 18 Dec | Stacks, caching, ASP.NET Core | 7 |
-| 6 | Sat, 19 Dec | Binary search, databases, Azure OpenAI | 7 |
-| 7 | Sun, 20 Dec | Sunday — surprise test, feedback, rest | 4.5 |
-| 8 | Mon, 21 Dec | Linked lists, messaging, Semantic Kernel | 7.5 |
-| 9 | Tue, 22 Dec | Trees, API design, Cosmos DB | 7.5 |
-| 10 | Wed, 23 Dec | Heaps, URL shortener, architecture | 8 |
-| 11 | Thu, 24 Dec | Graphs, parking lot, RAG | 8 |
-| 12 | Fri, 25 Dec | Backtracking, consistency, agents | 8.5 |
-| 13 | Sat, 26 Dec | DP begins, notifications, Splitwise | 8.5 |
-| 14 | Sun, 27 Dec | Sunday — surprise test, feedback, rest | 5 |
-| 15 | Mon, 28 Dec | 2-D DP, chat design, MCP concepts | 9 |
-| 16 | Tue, 29 Dec | Advanced graphs, first MCP server in C# | 9 |
-| 17 | Wed, 30 Dec | Greedy, insurance platform design, MCP resources | 9.5 |
-| 18 | Thu, 31 Dec | Tries, reliability, multi-agent design | 9.5 |
-| 19 | Fri, 1 Jan | Mocks begin: DSA + SD + agents on MCP | 10 |
-| 20 | Sat, 2 Jan | LLD + SD mocks, Claude 101, project 3 demo | 10 |
-| 21 | Sun, 3 Jan | Sunday — surprise test, feedback, portfolio | 5.5 |
-| 22 | Mon, 4 Jan | Distributed KV store, MCP over HTTP, AZ-900 | 10 |
-| 23 | Tue, 5 Jan | .NET + Azure architecture depth, advanced RAG | 10 |
-| 24 | Wed, 6 Jan | LLD mock, design doc, agent from scratch | 10 |
-| 25 | Thu, 7 Jan | Payments design, evals, publish your work | 10 |
-| 26 | Fri, 8 Jan | Full mock day | 10 |
-| 27 | Sat, 9 Jan | Staff-level ambiguity, final topic sweeps | 10 |
-| 28 | Sun, 10 Jan | Sunday — surprise test, plan beyond Day 30 | 6 |
-| 29 | Mon, 11 Jan | Full interview loop simulation | 10 |
-| 30 | Tue, 12 Jan | Final assessment & next 30 days | 10 |
-| 31 | Wed, 13 Jan | Review week: DSA & patterns sweep, AWS messaging | 4.5 |
-| 32 | Thu, 14 Jan | Review week: system design & LLD sweep, AWS IAM | 4.5 |
-| 33 | Fri, 15 Jan | Review week: .NET, Azure & AWS sweep, AWS networking | 4.5 |
-| 34 | Sat, 16 Jan | Review week: AI, React, behavioral sweep, Claude Agent SDK + MCP | 4.5 |
-| 35 | Sun, 17 Jan | Review week: RAG evaluation, AWS design, close | 4.5 |
+| 1 | Tue, 15 Dec | Reboot: goals, foundations, first wins | 6 |
+| 2 | Wed, 16 Dec | Hashing patterns & how .NET runs your code | 6 |
+| 3 | Thu, 17 Dec | Two pointers, estimation, async | 6.5 |
+| 4 | Fri, 18 Dec | Sliding window, SOLID, React effects | 6.5 |
+| 5 | Sat, 19 Dec | Stacks, caching, ASP.NET Core | 7 |
+| 6 | Sun, 20 Dec | Sunday — surprise test, feedback, rest | 4.5 |
+| 7 | Mon, 21 Dec | Binary search, databases, Azure OpenAI | 7 |
+| 8 | Tue, 22 Dec | Linked lists, messaging, Semantic Kernel | 7.5 |
+| 9 | Wed, 23 Dec | Trees, API design, Cosmos DB | 7.5 |
+| 10 | Thu, 24 Dec | Heaps, URL shortener, architecture | 8 |
+| 11 | Fri, 25 Dec | Graphs, parking lot, RAG | 8 |
+| 12 | Sat, 26 Dec | Backtracking, consistency, agents | 8.5 |
+| 13 | Sun, 27 Dec | Sunday — surprise test, feedback, rest | 5 |
+| 14 | Mon, 28 Dec | DP begins, notifications, Splitwise | 8.5 |
+| 15 | Tue, 29 Dec | 2-D DP, chat design, MCP concepts | 9 |
+| 16 | Wed, 30 Dec | Advanced graphs, first MCP server in C# | 9 |
+| 17 | Thu, 31 Dec | Greedy, insurance platform design, MCP resources | 9.5 |
+| 18 | Fri, 1 Jan | Tries, reliability, multi-agent design | 9.5 |
+| 19 | Sat, 2 Jan | Mocks begin: DSA + SD + agents on MCP | 10 |
+| 20 | Sun, 3 Jan | Sunday — surprise test, feedback, portfolio | 5.5 |
+| 21 | Mon, 4 Jan | LLD + SD mocks, Claude 101, project 3 demo | 10 |
+| 22 | Tue, 5 Jan | Distributed KV store, MCP over HTTP, AZ-900 | 10 |
+| 23 | Wed, 6 Jan | .NET + Azure architecture depth, advanced RAG | 10 |
+| 24 | Thu, 7 Jan | LLD mock, design doc, agent from scratch | 10 |
+| 25 | Fri, 8 Jan | Payments design, evals, publish your work | 10 |
+| 26 | Sat, 9 Jan | Full mock day | 10 |
+| 27 | Sun, 10 Jan | Sunday — surprise test, plan beyond Day 30 | 6 |
+| 28 | Mon, 11 Jan | Staff-level ambiguity, final topic sweeps | 10 |
+| 29 | Tue, 12 Jan | Full interview loop simulation | 10 |
+| 30 | Wed, 13 Jan | Final assessment & next 30 days | 10 |
+| 31 | Thu, 14 Jan | Review week: DSA & patterns sweep, AWS messaging | 4.5 |
+| 32 | Fri, 15 Jan | Review week: system design & LLD sweep, AWS IAM | 4.5 |
+| 33 | Sat, 16 Jan | Review week: .NET, Azure & AWS sweep, AWS networking | 4.5 |
+| 34 | Sun, 17 Jan | Review week: AI, React, behavioral sweep, Claude Agent SDK + MCP | 4.5 |
+| 35 | Mon, 18 Jan | Review week: RAG evaluation, AWS design, close | 4.5 |
 
 **Total: 267.5 focused study hours.**
 
----
-
-## Week 1
-
-### Day 1 — Mon, 14 Dec — Reboot: goals, foundations, first wins (6 h)
+### Day 1 — Tue, 15 Dec — Reboot: goals, foundations, first wins (6 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -87,7 +83,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] KISS and YAGNI with one example each from your past code
   - [ ] Write 3 places in old code where you over-engineered or duplicated
 
-### Day 2 — Tue, 15 Dec — Hashing patterns & how .NET runs your code (6 h)
+### Day 2 — Wed, 16 Dec — Hashing patterns & how .NET runs your code (6 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -129,7 +125,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Law of Demeter — spot a.B().C().D() chains
   - [ ] Composition over inheritance: rewrite one inheritance example in C#
 
-### Day 3 — Wed, 16 Dec — Two pointers, estimation, async (6.5 h)
+### Day 3 — Thu, 17 Dec — Two pointers, estimation, async (6.5 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -168,7 +164,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] OCP: replace a switch with IPremiumRule implementations
   - [ ] Write the C# code
 
-### Day 4 — Thu, 17 Dec — Sliding window, SOLID, React effects (6.5 h)
+### Day 4 — Fri, 18 Dec — Sliding window, SOLID, React effects (6.5 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -203,7 +199,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] ISP: split a fat IRepository
   - [ ] DIP vs DI with ASP.NET Core
 
-### Day 5 — Fri, 18 Dec — Stacks, caching, ASP.NET Core (7 h)
+### Day 5 — Sat, 19 Dec — Stacks, caching, ASP.NET Core (7 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -243,13 +239,51 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Factory Method: CreateClaimProcessor per product line
   - [ ] When not to use Singleton
 
-### Day 6 — Sat, 19 Dec — Binary search, databases, Azure OpenAI (7 h)
+### Day 6 — Sun, 20 Dec — Sunday — surprise test, feedback, rest (4.5 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
   - [ ] 20 min: record a 2-min answer to today’s question, play back, rate yourself, then read aloud for 5 min
   - [ ] Note: fillers counted, one phrase to improve
   - ✍️ Recall: without notes, write what you learned on Day 5 — key ideas, then check your notes and mark what you missed. Speaking: answer aloud "How do you mentor junior engineers?" — record 2 minutes, play it back, rate fluency, fillers and clarity (1–5). Write your ratings and one fix here.
+- **9:00 AM–9:30 AM** · Spaced Review · **Spaced review (1-3-7-14-30)** — quiz 4/5
+  - [ ] Close notes. For each due topic, write down from memory the 3 key ideas (active recall)
+  - [ ] Open notes, correct what you missed in a different colour
+  - [ ] Take the review quiz
+- **9:30 AM–10:30 AM** · Tests · **Week 1 surprise test** — surprise test
+  - [ ] 20 questions from everything you studied this week
+  - [ ] No notes, no phone, one sitting
+  - [ ] Questions are hidden until you start
+- **10:30 AM–11:30 AM** · Tests · **Feedback review: study every wrong answer** — write ≥150 chars
+  - [ ] Open the test feedback page
+  - [ ] Re-read the explanation and your notes for each miss
+  - [ ] Write the corrected idea in your own words
+  - ✍️ For each wrong answer in the surprise test: why you chose it, why the right answer is right, and the rule you will remember.
+- **11:30 AM–12:00 PM** · Spaced Review · **Weak-topic re-study** — quiz 4/5
+  - [ ] The app picks your weakest module of the week
+  - [ ] Re-study it from your notes and the linked resources
+  - [ ] Pass its quiz
+- **12:00 PM–12:30 PM** · EQ & Resilience · **Weekly retrospective** — write ≥150 chars
+  - [ ] Look at your streak, XP and habit points
+  - [ ] Be honest, not harsh
+  - ✍️ What went well this week? What did not? Focus rating (1-10), consistency, anger/impulsive moments and what triggered them, one change for next week.
+- **1:30 PM–2:00 PM** · EQ & Resilience · **Weekly trigger review (anger & impulsiveness)** — write ≥150 chars
+  - [ ] Open the Journal tab and read 7 days of anger/impulse notes
+  - [ ] Count the days you paused before reacting
+  - [ ] Pick one trigger and one concrete response for next week
+  - ✍️ Read this week’s anger/impulse log and "paused before reacting" checks. Which trigger came up most? What did you do, what will you do next time, and what is your one trigger to work on this week?
+
+---
+
+## Week 2
+
+### Day 7 — Mon, 21 Dec — Binary search, databases, Azure OpenAI (7 h)
+
+- **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
+  - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
+  - [ ] 20 min: record a 2-min answer to today’s question, play back, rate yourself, then read aloud for 5 min
+  - [ ] Note: fillers counted, one phrase to improve
+  - ✍️ Recall: without notes, write what you learned on Day 6 — key ideas, then check your notes and mark what you missed. Speaking: answer aloud "Explain caching to a non-technical manager." — record 2 minutes, play it back, rate fluency, fillers and clarity (1–5). Write your ratings and one fix here.
 - **9:00 AM–9:30 AM** · Spaced Review · **Spaced review (1-3-7-14-30)** — quiz 4/5
   - [ ] Close notes. For each due topic, write down from memory the 3 key ideas (active recall)
   - [ ] Open notes, correct what you missed in a different colour
@@ -282,45 +316,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Builder for an InsurancePolicy with optional riders
   - [ ] Compare with WebApplication.CreateBuilder
 
-### Day 7 — Sun, 20 Dec — Sunday — surprise test, feedback, rest (4.5 h)
-
-- **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
-  - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
-  - [ ] 20 min: record a 2-min answer to today’s question, play back, rate yourself, then read aloud for 5 min
-  - [ ] Note: fillers counted, one phrase to improve
-  - ✍️ Recall: without notes, write what you learned on Day 6 — key ideas, then check your notes and mark what you missed. Speaking: answer aloud "Explain caching to a non-technical manager." — record 2 minutes, play it back, rate fluency, fillers and clarity (1–5). Write your ratings and one fix here.
-- **9:00 AM–9:30 AM** · Spaced Review · **Spaced review (1-3-7-14-30)** — quiz 4/5
-  - [ ] Close notes. For each due topic, write down from memory the 3 key ideas (active recall)
-  - [ ] Open notes, correct what you missed in a different colour
-  - [ ] Take the review quiz
-- **9:30 AM–10:30 AM** · Tests · **Week 1 surprise test** — surprise test
-  - [ ] 20 questions from everything you studied this week
-  - [ ] No notes, no phone, one sitting
-  - [ ] Questions are hidden until you start
-- **10:30 AM–11:30 AM** · Tests · **Feedback review: study every wrong answer** — write ≥150 chars
-  - [ ] Open the test feedback page
-  - [ ] Re-read the explanation and your notes for each miss
-  - [ ] Write the corrected idea in your own words
-  - ✍️ For each wrong answer in the surprise test: why you chose it, why the right answer is right, and the rule you will remember.
-- **11:30 AM–12:00 PM** · Spaced Review · **Weak-topic re-study** — quiz 4/5
-  - [ ] The app picks your weakest module of the week
-  - [ ] Re-study it from your notes and the linked resources
-  - [ ] Pass its quiz
-- **12:00 PM–12:30 PM** · EQ & Resilience · **Weekly retrospective** — write ≥150 chars
-  - [ ] Look at your streak, XP and habit points
-  - [ ] Be honest, not harsh
-  - ✍️ What went well this week? What did not? Focus rating (1-10), consistency, anger/impulsive moments and what triggered them, one change for next week.
-- **1:30 PM–2:00 PM** · EQ & Resilience · **Weekly trigger review (anger & impulsiveness)** — write ≥150 chars
-  - [ ] Open the Journal tab and read 7 days of anger/impulse notes
-  - [ ] Count the days you paused before reacting
-  - [ ] Pick one trigger and one concrete response for next week
-  - ✍️ Read this week’s anger/impulse log and "paused before reacting" checks. Which trigger came up most? What did you do, what will you do next time, and what is your one trigger to work on this week?
-
----
-
-## Week 2
-
-### Day 8 — Mon, 21 Dec — Linked lists, messaging, Semantic Kernel (7.5 h)
+### Day 8 — Tue, 22 Dec — Linked lists, messaging, Semantic Kernel (7.5 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -362,7 +358,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Facade: one ClaimSubmissionService over 5 services
   - [ ] Adapter vs Facade in one sentence
 
-### Day 9 — Tue, 22 Dec — Trees, API design, Cosmos DB (7.5 h)
+### Day 9 — Wed, 23 Dec — Trees, API design, Cosmos DB (7.5 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -404,7 +400,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Make a 2-column Azure ↔ AWS service map (compute, storage, data, messaging, identity, network)
   - [ ] Keep it in your learning notes
 
-### Day 10 — Wed, 23 Dec — Heaps, URL shortener, architecture (8 h)
+### Day 10 — Thu, 24 Dec — Heaps, URL shortener, architecture (8 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -449,7 +445,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Proxy: lazy-loading / protection proxy
   - [ ] DelegatingHandler as a decorator chain
 
-### Day 11 — Thu, 24 Dec — Graphs, parking lot, RAG (8 h)
+### Day 11 — Fri, 25 Dec — Graphs, parking lot, RAG (8 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -494,7 +490,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Load your Project 1 chunks into it
   - [ ] Run a pure vector query and a keyword query; compare
 
-### Day 12 — Fri, 25 Dec — Backtracking, consistency, agents (8.5 h)
+### Day 12 — Sat, 26 Dec — Backtracking, consistency, agents (8.5 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -537,13 +533,51 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] State: claim lifecycle classes with transitions
   - [ ] Strategy vs State — who switches?
 
-### Day 13 — Sat, 26 Dec — DP begins, notifications, Splitwise (8.5 h)
+### Day 13 — Sun, 27 Dec — Sunday — surprise test, feedback, rest (5 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
   - [ ] 20 min: record a 2-min answer to today’s question, play back, rate yourself, then read aloud for 5 min
   - [ ] Note: fillers counted, one phrase to improve
   - ✍️ Recall: without notes, write what you learned on Day 12 — key ideas, then check your notes and mark what you missed. Speaking: answer aloud "How do you handle pressure and tight deadlines?" — record 2 minutes, play it back, rate fluency, fillers and clarity (1–5). Write your ratings and one fix here.
+- **9:00 AM–9:30 AM** · Spaced Review · **Spaced review (1-3-7-14-30)** — quiz 4/5
+  - [ ] Close notes. For each due topic, write down from memory the 3 key ideas (active recall)
+  - [ ] Open notes, correct what you missed in a different colour
+  - [ ] Take the review quiz
+- **9:30 AM–10:30 AM** · Tests · **Week 2 surprise test** — surprise test
+  - [ ] 20 questions from everything you studied this week
+  - [ ] No notes, no phone, one sitting
+  - [ ] Questions are hidden until you start
+- **10:30 AM–11:30 AM** · Tests · **Feedback review: study every wrong answer** — write ≥150 chars
+  - [ ] Open the test feedback page
+  - [ ] Re-read the explanation and your notes for each miss
+  - [ ] Write the corrected idea in your own words
+  - ✍️ For each wrong answer in the surprise test: why you chose it, why the right answer is right, and the rule you will remember.
+- **11:30 AM–12:30 PM** · Spaced Review · **Weak-topic re-study** — quiz 4/5
+  - [ ] The app picks your weakest module of the week
+  - [ ] Re-study it from your notes and the linked resources
+  - [ ] Pass its quiz
+- **1:30 PM–2:00 PM** · EQ & Resilience · **Weekly retrospective** — write ≥150 chars
+  - [ ] Look at your streak, XP and habit points
+  - [ ] Be honest, not harsh
+  - ✍️ What went well this week? What did not? Focus rating (1-10), consistency, anger/impulsive moments and what triggered them, one change for next week.
+- **2:00 PM–2:30 PM** · EQ & Resilience · **Weekly trigger review (anger & impulsiveness)** — write ≥150 chars
+  - [ ] Open the Journal tab and read 7 days of anger/impulse notes
+  - [ ] Count the days you paused before reacting
+  - [ ] Pick one trigger and one concrete response for next week
+  - ✍️ Read this week’s anger/impulse log and "paused before reacting" checks. Which trigger came up most? What did you do, what will you do next time, and what is your one trigger to work on this week?
+
+---
+
+## Week 3
+
+### Day 14 — Mon, 28 Dec — DP begins, notifications, Splitwise (8.5 h)
+
+- **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
+  - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
+  - [ ] 20 min: record a 2-min answer to today’s question, play back, rate yourself, then read aloud for 5 min
+  - [ ] Note: fillers counted, one phrase to improve
+  - ✍️ Recall: without notes, write what you learned on Day 13 — key ideas, then check your notes and mark what you missed. Speaking: answer aloud "What did you learn from a failed project?" — record 2 minutes, play it back, rate fluency, fillers and clarity (1–5). Write your ratings and one fix here.
 - **9:00 AM–9:30 AM** · Spaced Review · **Spaced review (1-3-7-14-30)** — quiz 4/5
   - [ ] Close notes. For each due topic, write down from memory the 3 key ideas (active recall)
   - [ ] Open notes, correct what you missed in a different colour
@@ -584,45 +618,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Auto Scaling group behind an ALB across AZs
   - [ ] ECS on Fargate vs Azure Container Apps
 
-### Day 14 — Sun, 27 Dec — Sunday — surprise test, feedback, rest (5 h)
-
-- **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
-  - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
-  - [ ] 20 min: record a 2-min answer to today’s question, play back, rate yourself, then read aloud for 5 min
-  - [ ] Note: fillers counted, one phrase to improve
-  - ✍️ Recall: without notes, write what you learned on Day 13 — key ideas, then check your notes and mark what you missed. Speaking: answer aloud "What did you learn from a failed project?" — record 2 minutes, play it back, rate fluency, fillers and clarity (1–5). Write your ratings and one fix here.
-- **9:00 AM–9:30 AM** · Spaced Review · **Spaced review (1-3-7-14-30)** — quiz 4/5
-  - [ ] Close notes. For each due topic, write down from memory the 3 key ideas (active recall)
-  - [ ] Open notes, correct what you missed in a different colour
-  - [ ] Take the review quiz
-- **9:30 AM–10:30 AM** · Tests · **Week 2 surprise test** — surprise test
-  - [ ] 20 questions from everything you studied this week
-  - [ ] No notes, no phone, one sitting
-  - [ ] Questions are hidden until you start
-- **10:30 AM–11:30 AM** · Tests · **Feedback review: study every wrong answer** — write ≥150 chars
-  - [ ] Open the test feedback page
-  - [ ] Re-read the explanation and your notes for each miss
-  - [ ] Write the corrected idea in your own words
-  - ✍️ For each wrong answer in the surprise test: why you chose it, why the right answer is right, and the rule you will remember.
-- **11:30 AM–12:30 PM** · Spaced Review · **Weak-topic re-study** — quiz 4/5
-  - [ ] The app picks your weakest module of the week
-  - [ ] Re-study it from your notes and the linked resources
-  - [ ] Pass its quiz
-- **1:30 PM–2:00 PM** · EQ & Resilience · **Weekly retrospective** — write ≥150 chars
-  - [ ] Look at your streak, XP and habit points
-  - [ ] Be honest, not harsh
-  - ✍️ What went well this week? What did not? Focus rating (1-10), consistency, anger/impulsive moments and what triggered them, one change for next week.
-- **2:00 PM–2:30 PM** · EQ & Resilience · **Weekly trigger review (anger & impulsiveness)** — write ≥150 chars
-  - [ ] Open the Journal tab and read 7 days of anger/impulse notes
-  - [ ] Count the days you paused before reacting
-  - [ ] Pick one trigger and one concrete response for next week
-  - ✍️ Read this week’s anger/impulse log and "paused before reacting" checks. Which trigger came up most? What did you do, what will you do next time, and what is your one trigger to work on this week?
-
----
-
-## Week 3
-
-### Day 15 — Mon, 28 Dec — 2-D DP, chat design, MCP concepts (9 h)
+### Day 15 — Tue, 29 Dec — 2-D DP, chat design, MCP concepts (9 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -672,7 +668,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Query vs Scan; item size limit
   - [ ] On-demand vs provisioned — compare with Cosmos DB RU/s
 
-### Day 16 — Tue, 29 Dec — Advanced graphs, first MCP server in C# (9 h)
+### Day 16 — Wed, 30 Dec — Advanced graphs, first MCP server in C# (9 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -718,7 +714,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Eventual vs strong reads
   - [ ] Hot partitions and how to avoid them
 
-### Day 17 — Wed, 30 Dec — Greedy, insurance platform design, MCP resources (9.5 h)
+### Day 17 — Thu, 31 Dec — Greedy, insurance platform design, MCP resources (9.5 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -766,7 +762,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Design PK/SK and one GSI
   - [ ] Compare with your Cosmos DB model from Day 15
 
-### Day 18 — Thu, 31 Dec — Tries, reliability, multi-agent design (9.5 h)
+### Day 18 — Fri, 1 Jan — Tries, reliability, multi-agent design (9.5 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -813,7 +809,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Command with Execute/Undo
   - [ ] Map to pub/sub and MediatR
 
-### Day 19 — Fri, 1 Jan — Mocks begin: DSA + SD + agents on MCP (10 h)
+### Day 19 — Sat, 2 Jan — Mocks begin: DSA + SD + agents on MCP (10 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -866,13 +862,53 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Reserved vs provisioned concurrency
   - [ ] Lambda vs Azure Functions
 
-### Day 20 — Sat, 2 Jan — LLD + SD mocks, Claude 101, project 3 demo (10 h)
+### Day 20 — Sun, 3 Jan — Sunday — surprise test, feedback, portfolio (5.5 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
   - [ ] 20 min: record a 2-min answer to today’s question, play back, rate yourself, then read aloud for 5 min
   - [ ] Note: fillers counted, one phrase to improve
   - ✍️ Recall: without notes, write what you learned on Day 19 — key ideas, then check your notes and mark what you missed. Speaking: answer aloud "Walk me through your AI project in two minutes." — record 2 minutes, play it back, rate fluency, fillers and clarity (1–5). Write your ratings and one fix here.
+- **9:00 AM–9:30 AM** · Spaced Review · **Spaced review (1-3-7-14-30)** — quiz 4/5
+  - [ ] Close notes. For each due topic, write down from memory the 3 key ideas (active recall)
+  - [ ] Open notes, correct what you missed in a different colour
+  - [ ] Take the review quiz
+- **9:30 AM–10:30 AM** · Tests · **Week 3 surprise test** — surprise test
+  - [ ] 20 questions from everything you studied this week
+  - [ ] No notes, no phone, one sitting
+  - [ ] Questions are hidden until you start
+- **10:30 AM–11:30 AM** · Tests · **Feedback review: study every wrong answer** — write ≥150 chars
+  - [ ] Open the test feedback page
+  - [ ] Re-read the explanation and your notes for each miss
+  - [ ] Write the corrected idea in your own words
+  - ✍️ For each wrong answer in the surprise test: why you chose it, why the right answer is right, and the rule you will remember.
+- **11:30 AM–12:30 PM** · Spaced Review · **Weak-topic re-study** — quiz 4/5
+  - [ ] The app picks your weakest module of the week
+  - [ ] Re-study it from your notes and the linked resources
+  - [ ] Pass its quiz
+- **1:30 PM–2:00 PM** · EQ & Resilience · **Weekly retrospective** — write ≥150 chars
+  - [ ] Look at your streak, XP and habit points
+  - [ ] Be honest, not harsh
+  - ✍️ What went well this week? What did not? Focus rating (1-10), consistency, anger/impulsive moments and what triggered them, one change for next week.
+- **2:00 PM–2:30 PM** · Courses & Projects · **Portfolio polish** — write ≥150 chars
+  - ✍️ Update the READMEs of your AI projects: problem, architecture, what you learned, demo link. List what is still missing.
+- **2:30 PM–3:00 PM** · EQ & Resilience · **Weekly trigger review (anger & impulsiveness)** — write ≥150 chars
+  - [ ] Open the Journal tab and read 7 days of anger/impulse notes
+  - [ ] Count the days you paused before reacting
+  - [ ] Pick one trigger and one concrete response for next week
+  - ✍️ Read this week’s anger/impulse log and "paused before reacting" checks. Which trigger came up most? What did you do, what will you do next time, and what is your one trigger to work on this week?
+
+---
+
+## Week 4
+
+### Day 21 — Mon, 4 Jan — LLD + SD mocks, Claude 101, project 3 demo (10 h)
+
+- **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
+  - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
+  - [ ] 20 min: record a 2-min answer to today’s question, play back, rate yourself, then read aloud for 5 min
+  - [ ] Note: fillers counted, one phrase to improve
+  - ✍️ Recall: without notes, write what you learned on Day 20 — key ideas, then check your notes and mark what you missed. Speaking: answer aloud "How do you decide between Azure and AWS for a design?" — record 2 minutes, play it back, rate fluency, fillers and clarity (1–5). Write your ratings and one fix here.
 - **9:00 AM–9:30 AM** · Spaced Review · **Spaced review (1-3-7-14-30)** — quiz 4/5
   - [ ] Close notes. For each due topic, write down from memory the 3 key ideas (active recall)
   - [ ] Open notes, correct what you missed in a different colour
@@ -919,47 +955,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Install the SDK and run query() with a simple prompt
   - [ ] Note how it differs from Semantic Kernel
 
-### Day 21 — Sun, 3 Jan — Sunday — surprise test, feedback, portfolio (5.5 h)
-
-- **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
-  - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
-  - [ ] 20 min: record a 2-min answer to today’s question, play back, rate yourself, then read aloud for 5 min
-  - [ ] Note: fillers counted, one phrase to improve
-  - ✍️ Recall: without notes, write what you learned on Day 20 — key ideas, then check your notes and mark what you missed. Speaking: answer aloud "How do you decide between Azure and AWS for a design?" — record 2 minutes, play it back, rate fluency, fillers and clarity (1–5). Write your ratings and one fix here.
-- **9:00 AM–9:30 AM** · Spaced Review · **Spaced review (1-3-7-14-30)** — quiz 4/5
-  - [ ] Close notes. For each due topic, write down from memory the 3 key ideas (active recall)
-  - [ ] Open notes, correct what you missed in a different colour
-  - [ ] Take the review quiz
-- **9:30 AM–10:30 AM** · Tests · **Week 3 surprise test** — surprise test
-  - [ ] 20 questions from everything you studied this week
-  - [ ] No notes, no phone, one sitting
-  - [ ] Questions are hidden until you start
-- **10:30 AM–11:30 AM** · Tests · **Feedback review: study every wrong answer** — write ≥150 chars
-  - [ ] Open the test feedback page
-  - [ ] Re-read the explanation and your notes for each miss
-  - [ ] Write the corrected idea in your own words
-  - ✍️ For each wrong answer in the surprise test: why you chose it, why the right answer is right, and the rule you will remember.
-- **11:30 AM–12:30 PM** · Spaced Review · **Weak-topic re-study** — quiz 4/5
-  - [ ] The app picks your weakest module of the week
-  - [ ] Re-study it from your notes and the linked resources
-  - [ ] Pass its quiz
-- **1:30 PM–2:00 PM** · EQ & Resilience · **Weekly retrospective** — write ≥150 chars
-  - [ ] Look at your streak, XP and habit points
-  - [ ] Be honest, not harsh
-  - ✍️ What went well this week? What did not? Focus rating (1-10), consistency, anger/impulsive moments and what triggered them, one change for next week.
-- **2:00 PM–2:30 PM** · Courses & Projects · **Portfolio polish** — write ≥150 chars
-  - ✍️ Update the READMEs of your AI projects: problem, architecture, what you learned, demo link. List what is still missing.
-- **2:30 PM–3:00 PM** · EQ & Resilience · **Weekly trigger review (anger & impulsiveness)** — write ≥150 chars
-  - [ ] Open the Journal tab and read 7 days of anger/impulse notes
-  - [ ] Count the days you paused before reacting
-  - [ ] Pick one trigger and one concrete response for next week
-  - ✍️ Read this week’s anger/impulse log and "paused before reacting" checks. Which trigger came up most? What did you do, what will you do next time, and what is your one trigger to work on this week?
-
----
-
-## Week 4
-
-### Day 22 — Mon, 4 Jan — Distributed KV store, MCP over HTTP, AZ-900 (10 h)
+### Day 22 — Tue, 5 Jan — Distributed KV store, MCP over HTTP, AZ-900 (10 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -1008,7 +1004,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Add a hook that logs every tool call
   - [ ] Block one risky action with a hook
 
-### Day 23 — Tue, 5 Jan — .NET + Azure architecture depth, advanced RAG (10 h)
+### Day 23 — Wed, 6 Jan — .NET + Azure architecture depth, advanced RAG (10 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -1055,7 +1051,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Add the semantic ranker
   - [ ] Compare top-3 results for your 5 eval questions
 
-### Day 24 — Wed, 6 Jan — LLD mock, design doc, agent from scratch (10 h)
+### Day 24 — Thu, 7 Jan — LLD mock, design doc, agent from scratch (10 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -1103,7 +1099,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Allow it in options and call it from a prompt
   - [ ] Log the tool input/output
 
-### Day 25 — Thu, 7 Jan — Payments design, evals, publish your work (10 h)
+### Day 25 — Fri, 8 Jan — Payments design, evals, publish your work (10 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -1149,7 +1145,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] TTL for expiring data, transactions, DAX
   - [ ] One-page DynamoDB vs Cosmos DB comparison
 
-### Day 26 — Fri, 8 Jan — Full mock day (10 h)
+### Day 26 — Sat, 9 Jan — Full mock day (10 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -1193,13 +1189,53 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Apply SRP, OCP and one pattern
   - [ ] Write before/after notes
 
-### Day 27 — Sat, 9 Jan — Staff-level ambiguity, final topic sweeps (10 h)
+### Day 27 — Sun, 10 Jan — Sunday — surprise test, plan beyond Day 30 (6 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
   - [ ] 20 min: record a 2-min answer to today’s question, play back, rate yourself, then read aloud for 5 min
   - [ ] Note: fillers counted, one phrase to improve
   - ✍️ Recall: without notes, write what you learned on Day 26 — key ideas, then check your notes and mark what you missed. Speaking: answer aloud "What would you do in your first 90 days here?" — record 2 minutes, play it back, rate fluency, fillers and clarity (1–5). Write your ratings and one fix here.
+- **9:00 AM–9:30 AM** · Spaced Review · **Spaced review (1-3-7-14-30)** — quiz 4/5
+  - [ ] Close notes. For each due topic, write down from memory the 3 key ideas (active recall)
+  - [ ] Open notes, correct what you missed in a different colour
+  - [ ] Take the review quiz
+- **9:30 AM–10:30 AM** · Tests · **Week 4 surprise test** — surprise test
+  - [ ] 20 questions from everything you studied this week
+  - [ ] No notes, no phone, one sitting
+  - [ ] Questions are hidden until you start
+- **10:30 AM–11:30 AM** · Tests · **Feedback review: study every wrong answer** — write ≥150 chars
+  - [ ] Open the test feedback page
+  - [ ] Re-read the explanation and your notes for each miss
+  - [ ] Write the corrected idea in your own words
+  - ✍️ For each wrong answer in the surprise test: why you chose it, why the right answer is right, and the rule you will remember.
+- **11:30 AM–12:30 PM** · Spaced Review · **Weak-topic re-study** — quiz 4/5
+  - [ ] The app picks your weakest module of the week
+  - [ ] Re-study it from your notes and the linked resources
+  - [ ] Pass its quiz
+- **1:30 PM–2:00 PM** · EQ & Resilience · **Weekly retrospective** — write ≥150 chars
+  - [ ] Look at your streak, XP and habit points
+  - [ ] Be honest, not harsh
+  - ✍️ What went well this week? What did not? Focus rating (1-10), consistency, anger/impulsive moments and what triggered them, one change for next week.
+- **2:00 PM–3:00 PM** · Planning · **Plan beyond Day 30** — write ≥150 chars
+  - ✍️ Based on 4 weeks of data: what is strong, what is weak, which companies to apply to first, and your next 30-day plan.
+- **3:00 PM–3:30 PM** · EQ & Resilience · **Weekly trigger review (anger & impulsiveness)** — write ≥150 chars
+  - [ ] Open the Journal tab and read 7 days of anger/impulse notes
+  - [ ] Count the days you paused before reacting
+  - [ ] Pick one trigger and one concrete response for next week
+  - ✍️ Read this week’s anger/impulse log and "paused before reacting" checks. Which trigger came up most? What did you do, what will you do next time, and what is your one trigger to work on this week?
+
+---
+
+## Final days & review week
+
+### Day 28 — Mon, 11 Jan — Staff-level ambiguity, final topic sweeps (10 h)
+
+- **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
+  - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
+  - [ ] 20 min: record a 2-min answer to today’s question, play back, rate yourself, then read aloud for 5 min
+  - [ ] Note: fillers counted, one phrase to improve
+  - ✍️ Recall: without notes, write what you learned on Day 27 — key ideas, then check your notes and mark what you missed. Speaking: answer aloud "How do you prioritise when everything is urgent?" — record 2 minutes, play it back, rate fluency, fillers and clarity (1–5). Write your ratings and one fix here.
 - **9:00 AM–9:30 AM** · Spaced Review · **Spaced review (1-3-7-14-30)** — quiz 4/5
   - [ ] Close notes. For each due topic, write down from memory the 3 key ideas (active recall)
   - [ ] Open notes, correct what you missed in a different colour
@@ -1235,47 +1271,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Let the main agent delegate to them
   - [ ] Compare with your SK multi-agent Project 3
 
-### Day 28 — Sun, 10 Jan — Sunday — surprise test, plan beyond Day 30 (6 h)
-
-- **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
-  - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
-  - [ ] 20 min: record a 2-min answer to today’s question, play back, rate yourself, then read aloud for 5 min
-  - [ ] Note: fillers counted, one phrase to improve
-  - ✍️ Recall: without notes, write what you learned on Day 27 — key ideas, then check your notes and mark what you missed. Speaking: answer aloud "How do you prioritise when everything is urgent?" — record 2 minutes, play it back, rate fluency, fillers and clarity (1–5). Write your ratings and one fix here.
-- **9:00 AM–9:30 AM** · Spaced Review · **Spaced review (1-3-7-14-30)** — quiz 4/5
-  - [ ] Close notes. For each due topic, write down from memory the 3 key ideas (active recall)
-  - [ ] Open notes, correct what you missed in a different colour
-  - [ ] Take the review quiz
-- **9:30 AM–10:30 AM** · Tests · **Week 4 surprise test** — surprise test
-  - [ ] 20 questions from everything you studied this week
-  - [ ] No notes, no phone, one sitting
-  - [ ] Questions are hidden until you start
-- **10:30 AM–11:30 AM** · Tests · **Feedback review: study every wrong answer** — write ≥150 chars
-  - [ ] Open the test feedback page
-  - [ ] Re-read the explanation and your notes for each miss
-  - [ ] Write the corrected idea in your own words
-  - ✍️ For each wrong answer in the surprise test: why you chose it, why the right answer is right, and the rule you will remember.
-- **11:30 AM–12:30 PM** · Spaced Review · **Weak-topic re-study** — quiz 4/5
-  - [ ] The app picks your weakest module of the week
-  - [ ] Re-study it from your notes and the linked resources
-  - [ ] Pass its quiz
-- **1:30 PM–2:00 PM** · EQ & Resilience · **Weekly retrospective** — write ≥150 chars
-  - [ ] Look at your streak, XP and habit points
-  - [ ] Be honest, not harsh
-  - ✍️ What went well this week? What did not? Focus rating (1-10), consistency, anger/impulsive moments and what triggered them, one change for next week.
-- **2:00 PM–3:00 PM** · Planning · **Plan beyond Day 30** — write ≥150 chars
-  - ✍️ Based on 4 weeks of data: what is strong, what is weak, which companies to apply to first, and your next 30-day plan.
-- **3:00 PM–3:30 PM** · EQ & Resilience · **Weekly trigger review (anger & impulsiveness)** — write ≥150 chars
-  - [ ] Open the Journal tab and read 7 days of anger/impulse notes
-  - [ ] Count the days you paused before reacting
-  - [ ] Pick one trigger and one concrete response for next week
-  - ✍️ Read this week’s anger/impulse log and "paused before reacting" checks. Which trigger came up most? What did you do, what will you do next time, and what is your one trigger to work on this week?
-
----
-
-## Final days & review week
-
-### Day 29 — Mon, 11 Jan — Full interview loop simulation (10 h)
+### Day 29 — Tue, 12 Jan — Full interview loop simulation (10 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -1314,7 +1310,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Strong consistency, versioning, durability
   - [ ] Map to Azure Blob tiers
 
-### Day 30 — Tue, 12 Jan — Final assessment & next 30 days (10 h)
+### Day 30 — Wed, 13 Jan — Final assessment & next 30 days (10 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -1353,7 +1349,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Presigned URLs vs Azure SAS
   - [ ] S3 events → Lambda/SQS
 
-### Day 31 — Wed, 13 Jan — Review week: DSA & patterns sweep, AWS messaging (4.5 h)
+### Day 31 — Thu, 14 Jan — Review week: DSA & patterns sweep, AWS messaging (4.5 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -1381,7 +1377,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Open your learning-notes files for the track and fill gaps
   - [ ] Take the mixed quiz
 
-### Day 32 — Thu, 14 Jan — Review week: system design & LLD sweep, AWS IAM (4.5 h)
+### Day 32 — Fri, 15 Jan — Review week: system design & LLD sweep, AWS IAM (4.5 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -1411,7 +1407,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Re-study it from your notes
   - [ ] Pass its quiz
 
-### Day 33 — Fri, 15 Jan — Review week: .NET, Azure & AWS sweep, AWS networking (4.5 h)
+### Day 33 — Sat, 16 Jan — Review week: .NET, Azure & AWS sweep, AWS networking (4.5 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -1443,7 +1439,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Re-study it from your notes
   - [ ] Pass its quiz
 
-### Day 34 — Sat, 16 Jan — Review week: AI, React, behavioral sweep, Claude Agent SDK + MCP (4.5 h)
+### Day 34 — Sun, 17 Jan — Review week: AI, React, behavioral sweep, Claude Agent SDK + MCP (4.5 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check
@@ -1475,7 +1471,7 @@ _Generated from `src/data/plan.ts` — run `npm run roadmap` after editing the p
   - [ ] Open your learning-notes files for the track and fill gaps
   - [ ] Take the mixed quiz
 
-### Day 35 — Sun, 17 Jan — Review week: RAG evaluation, AWS design, close (4.5 h)
+### Day 35 — Mon, 18 Jan — Review week: RAG evaluation, AWS design, close (4.5 h)
 
 - **8:30 AM–9:00 AM** · Daily warm-up · **Warm-up: recall (10 min) + spoken English (20 min)** — write ≥150 chars
   - [ ] 10 min: write yesterday’s learning from memory (no notes), then check

@@ -3,7 +3,7 @@ import { getQuestion, PLAN, weekOf, slotKey, TRACKS } from '../data/index.ts'
 import { useStore, type State } from '../lib/store.ts'
 import { TEST_SIZE } from '../lib/game.ts'
 
-const KEYS: [string, string][] = [['w1', 'Week 1 (Day 7)'], ['w2', 'Week 2 (Day 14)'], ['w3', 'Week 3 (Day 21)'], ['w4', 'Week 4 (Day 28)'], ['final', 'Final assessment (Day 30)']]
+const KEYS: [string, string][] = [['w1', 'Week 1 (Day 6)'], ['w2', 'Week 2 (Day 13)'], ['w3', 'Week 3 (Day 20)'], ['w4', 'Week 4 (Day 27)'], ['final', 'Final assessment (Day 30)']]
 
 export function Tests() {
   const s = useStore()
@@ -11,7 +11,7 @@ export function Tests() {
   const [sel, setSel] = useState<string | null>(available.at(-1)?.[0] ?? null)
   if (!available.length) return (
     <div className="page"><h2>Surprise tests & feedback</h2>
-      <p>Every Sunday (Days 7, 14, 21, 28) there is a {TEST_SIZE}-question surprise test on that week’s topics, and on Day 30 a 40-question final assessment. Your feedback — what you got right, what you got wrong and why, and what to do next — appears here after each test.</p></div>
+      <p>Every Sunday (Days 6, 13, 20, 27) there is a {TEST_SIZE}-question surprise test on that week’s topics, and on Day 30 a 40-question final assessment. Your feedback — what you got right, what you got wrong and why, and what to do next — appears here after each test.</p></div>
   )
   return (
     <div className="page">

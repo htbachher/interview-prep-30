@@ -2,7 +2,7 @@
 
 Three small projects that build on each other and on your insurance domain experience. Each should end up as its own GitHub repo with a README, an architecture diagram and a short demo.
 
-## Project 1 — Policy Q&A assistant (RAG) · Days 10–13
+## Project 1 — Policy Q&A assistant (RAG) · Days 10–12, 14
 
 **Goal:** Ask questions about insurance policy documents and get grounded answers with citations.
 
@@ -29,7 +29,7 @@ Three small projects that build on each other and on your insurance domain exper
 
 **Interview story:** why MCP, tool design (small, typed, described), stdout vs stderr, securing a remote server.
 
-## Project 3 — Claims triage agents · Days 18–20
+## Project 3 — Claims triage agents · Days 18, 19, 21
 
 **Goal:** Multiple agents that triage a new claim using your MCP server.
 
@@ -39,7 +39,7 @@ Three small projects that build on each other and on your insurance domain exper
 - Day 24: write the same agent loop with no framework, to show you understand what frameworks do
 - Day 25: eval set run from a script, LLM-as-judge with a rubric
 
-- Days 20, 22, 24, 27: the same idea with the **Claude Agent SDK** — first agent with `query()`, allowed tools, permissions and hooks, a custom tool through an MCP server, then 2 subagents (policy checker, reviewer) the main agent delegates to
+- Days 21, 22, 24, 28: the same idea with the **Claude Agent SDK** — first agent with `query()`, allowed tools, permissions and hooks, a custom tool through an MCP server, then 2 subagents (policy checker, reviewer) the main agent delegates to
 - Day 34: connect your C# MCP server (Project 2) to the Agent SDK agent and run triage end to end with an orchestrator + 2 subagents
 
 **Interview story:** orchestration pattern choice, safety (prompt injection, human-in-the-loop), cost per claim, and when to use subagents (separate context, parallel side tasks) vs one agent. Compare Semantic Kernel and the Claude Agent SDK.

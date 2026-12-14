@@ -2,7 +2,7 @@
 
 A personal, hour-by-hour learning tracker for moving from **Technical Lead (.NET + Azure)** to a **Staff/Principal Engineer role at a product company**.
 
-- **30 days + 5 review days**, Mon 14 Dec 2026 → Tue 12 Jan 2027, then review days 31–35 (Wed 13 → Sun 17 Jan 2027)
+- **30 days + 5 review days**, Tue 15 Dec 2026 → Wed 13 Jan 2027, then review days 31–35 (Thu 14 → Mon 18 Jan 2027). Surprise tests on Sundays: Days 6, 13, 20, 27
 - **Every hour planned**, 6:30 AM – 10:30 PM, with a break inside every block
 - **Tick a task → answer 5 questions → need 4 right**, or it unchecks and adds a 45-min re-study block tonight
 - **Spaced repetition** every day (topics from 1, 3, 7, 14 and 30 days ago + your weak modules); Days 31–35 sweep every track
@@ -54,9 +54,11 @@ Plus writing blocks for things only you know: goals, your 3–4 high-impact scen
 
 ## Study hours ramp
 
-| Days | 1–2 | 3–4 | 5–6 | 7 (Sun) | 8–9 | 10–11 | 12–13 | 14 (Sun) | 15–16 | 17–18 | 19–20 | 21 (Sun) | 22–27 | 28 (Sun) | 29–30 | 31–35 (review) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Hours | 6 | 6.5 | 7 | 4.5 | 7.5 | 8 | 8.5 | 5 | 9 | 9.5 | 10 | 5.5 | 10 | 6 | 10 | 4.5 |
+| Days | 1–2 | 3–4 | 5 | 6 (Sun) | 7 | 8–9 | 10–11 | 12 | 13 (Sun) | 14 | 15–16 | 17–18 | 19 | 20 (Sun) | 21–26 | 27 (Sun) | 28–30 | 31–35 (review) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Hours | 6 | 6.5 | 7 | 4.5 | 7 | 7.5 | 8 | 8.5 | 5 | 8.5 | 9 | 9.5 | 10 | 5.5 | 10 | 6 | 10 | 4.5 |
+
+The plan starts on a Tuesday, so each Sunday light day sits one day earlier than a plain 7-day count (Days 6, 13, 20, 27).
 
 Total: 267.5 focused study hours. Every day includes the 30-min warm-up; every Sunday includes a 30-min trigger review.
 
@@ -88,12 +90,12 @@ On lighter days the unused study time shows as free time. On 10-hour days a fail
 ## Certifications & courses on the plan
 
 - **AZ-900** — 3 learning modules (Days 1–11) and 2 full practice tests (Days 19, 22). Book the exam once you score 80%+.
-- **Azure Cosmos DB** — fundamentals (Day 9), claims data-model deep dive (Day 15), revision (Day 27).
-- **Claude 101** — Day 20.
+- **Azure Cosmos DB** — fundamentals (Day 9), claims data-model deep dive (Day 15), revision (Day 28).
+- **Claude 101** — Day 21.
 - **Zeux Innovation Master Classes** — Days 4 and 16.
-- **Scaler System Design sessions** — Days 6, 12 and 18.
-- **DRY, SOLID & design patterns (C#)** — Days 1–6, 8, 10, 12, 18, 26, 31.
-- **AWS (no certification)** — Days 9, 13, 15–17, 19, 25, 29–33, 35.
-- **Claude Agent SDK** — Days 20, 22, 24, 27, 34.
+- **Scaler System Design sessions** — Days 7, 12 and 18.
+- **DRY, SOLID & design patterns (C#)** — Days 1–5, 7, 8, 10, 12, 18, 26, 31.
+- **AWS (no certification)** — Days 9, 14, 15–17, 19, 25, 29–33, 35.
+- **Claude Agent SDK** — Days 21, 22, 24, 28, 34.
 
 All courses are recordings, so they sit in normal study blocks. Exams are not booked by the plan — book them yourself when practice scores are 80%+.
