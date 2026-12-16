@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { getQuestion, PLAN, weekOf, slotKey, TRACKS } from '../data/index.ts'
+import { getQuestion, PLAN, weekOf, slotKey, TRACKS, SUNDAYS, FINAL_DAY } from '../data/index.ts'
 import { useStore, type State } from '../lib/store.ts'
 import { TEST_SIZE } from '../lib/game.ts'
 
-const KEYS: [string, string][] = [['w1', 'Week 1 (Day 6)'], ['w2', 'Week 2 (Day 13)'], ['w3', 'Week 3 (Day 20)'], ['w4', 'Week 4 (Day 27)'], ['final', 'Final assessment (Day 30)']]
+const KEYS: [string, string][] = [...SUNDAYS.map((d, i): [string, string] => [`w${i + 1}`, `Week ${i + 1} (Day ${d})`]), ['final', `Final assessment (Day ${FINAL_DAY})`]]
 
 export function Tests() {
   const s = useStore()
@@ -11,7 +11,7 @@ export function Tests() {
   const [sel, setSel] = useState<string | null>(available.at(-1)?.[0] ?? null)
   if (!available.length) return (
     <div className="page"><h2>Surprise tests & feedback</h2>
-      <p>Every Sunday (Days 6, 13, 20, 27) there is a {TEST_SIZE}-question surprise test on that week’s topics, and on Day 30 a 40-question final assessment. Your feedback — what you got right, what you got wrong and why, and what to do next — appears here after each test.</p></div>
+      <p>Every Sunday (Days {SUNDAYS.join(', ')}) there is a {TEST_SIZE}-question surprise test on that week’s topics, and on Day {FINAL_DAY} a 40-question final assessment. Your feedback — what you got right, what you got wrong and why, and what to do next — appears here after each test.</p></div>
   )
   return (
     <div className="page">
@@ -26,7 +26,7 @@ function Feedback({ s, k }: { s: State; k: string }) {
   const t = s.tests[k]
   const pct = Math.round((t.score / t.items.length) * 100)
   const week = k === 'final' ? null : Number(k.slice(1))
-  const days = PLAN.filter(d => (week ? weekOf(d.day) === week : d.day <= 30))
+  const days = PLAN.filter(d => (week ? weekOf(d.day) === week : d.day <= FINAL_DAY))
 
   const byModule: Record<string, { name: string; track: string; right: number; total: number }> = {}
   for (const it of t.items) {

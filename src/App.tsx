@@ -27,7 +27,7 @@ export default function App() {
   return (
     <div className="app">
       <nav className="top">
-        <div className="brand">Top 1% · 30-Day Prep</div>
+        <div className="brand">Top 1% · 50-Day Prep</div>
         <div className="tabs">{tabs.map(([v, l]) => <button key={v} className={view === v ? 'active' : ''} onClick={() => { setView(v); if (v === 'today') setDay(today()) }}>{l}</button>)}</div>
         <div className="hud">
           <span title="Streak">🔥 {streak(s)}</span>
@@ -40,7 +40,7 @@ export default function App() {
       </nav>
 
       {n < 1 && <div className="banner">The plan starts on {fmtDate(1)}.</div>}
-      {n > LAST_DAY && <div className="banner">All {LAST_DAY} days complete. Review your feedback and plan the next 30 days.</div>}
+      {n > LAST_DAY && <div className="banner">All {LAST_DAY} days complete. Review your feedback and start applying.</div>}
 
       <main>
         {view === 'today' && (

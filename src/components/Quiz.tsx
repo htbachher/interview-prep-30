@@ -60,7 +60,7 @@ export function Quiz({ title, subtitle, qids, passMark, onFinish, onClose }: Pro
         <div className={`result ${passed === false ? 'bad' : 'good'}`}>
           <b>{right} / {items.length}</b>
           {passed === true && <span> — Passed. Task checked ✅</span>}
-          {passed === false && <span> — Not yet. Task unchecked. A 45-min re-study block was added to today’s stretch zone (from 8:30 PM). Re-study, then retake.</span>}
+          {passed === false && <span> — Not yet. Task unchecked. A 45-min re-study block was added to today’s stretch zone (8:45 PM, or right after Block 3). Re-study, then retake.</span>}
         </div>
         <ol className="review">
           {items.map((it, k) => {

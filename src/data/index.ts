@@ -4,14 +4,15 @@ import { SD, LLD } from './q-design.ts'
 import { NET, AZ, REACT } from './q-stack.ts'
 import { AI, BEH } from './q-ai-soft.ts'
 import { AWS, PAT, AI_NEW } from './q-new.ts'
-import { PLAN, START_DATE } from './plan.ts'
+import { SD2, LLD2, PAT2, DSA2 } from './q-45.ts'
+import { PLAN, START_DATE, SUNDAYS, FINAL_DAY } from './plan.ts'
 
-export { PLAN, START_DATE }
+export { PLAN, START_DATE, SUNDAYS, FINAL_DAY }
 
 export interface Module { id: string; track: Track; name: string; qs: Question[] }
 
 const groups: [Track, Record<string, { name: string; qs: Question[] }>][] = [
-  ['dsa', DSA], ['sd', SD], ['lld', LLD], ['pat', PAT], ['net', NET], ['az', AZ], ['aws', AWS], ['react', REACT], ['ai', AI], ['ai', AI_NEW], ['beh', BEH],
+  ['dsa', DSA], ['dsa', DSA2], ['sd', SD], ['sd', SD2], ['lld', LLD], ['lld', LLD2], ['pat', PAT], ['pat', PAT2], ['net', NET], ['az', AZ], ['aws', AWS], ['react', REACT], ['ai', AI], ['ai', AI_NEW], ['beh', BEH],
 ]
 
 export const MODULES: Record<string, Module> = {}
@@ -60,12 +61,12 @@ export function getQuestion(id: string): { module: Module; q: Question } {
 
 export const dayOf = (n: number): Day | undefined => PLAN.find(d => d.day === n)
 export const slotKey = (day: number, i: number) => `${day}-${i}`
-/** Weeks end on the Sunday test days (6, 13, 20, 27): week 1 = Days 1–6, week 2 = 7–13, … week 5 = 28–35. */
-export const weekOf = (day: number) => Math.min(5, Math.ceil((day + 1) / 7))
-/** Number of days in the plan (30 + review days). */
+/** Weeks end on the Sunday test days (5, 12, 19, 26, 33, 40, 47): week 1 = Days 1–5, week 2 = 6–12, … week 7 = 41–47, week 8 = 48–50. */
+export const weekOf = (day: number) => Math.min(8, Math.ceil((day + 2) / 7))
+/** Number of days in the plan (50). */
 export const LAST_DAY = PLAN.length
-/** Last day of the main plan (final assessment). */
-export const MAIN_DAYS = 30
+/** Number of weekly surprise tests. */
+export const TEST_WEEKS = SUNDAYS.length
 
 /** Explicit (non-mix) modules studied on a given day. */
 export function learnedModules(day: number): string[] {

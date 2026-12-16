@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { dayOf, slotKey, MODULES, TRACKS, weekOf, LAST_DAY, modulesUpTo } from '../data/index.ts'
+import { dayOf, slotKey, MODULES, TRACKS, weekOf, LAST_DAY, modulesUpTo, SUNDAYS, FINAL_DAY } from '../data/index.ts'
 import type { Slot } from '../data/types.ts'
-import { MORNING, LUNCH, EVENING_WALK, DINNER, NIGHT, stretchStart, WINDOWS, packDay, fmt12, toMin, toHHMM, focusSplit, BREAK_IDEAS, type LifeBlock } from '../data/routine.ts'
+import { MORNING, LUNCH, EVENING_WALK, FREELANCE, DINNER, nightBlocks, stretchStart, windowsFor, packDay, fmt12, toMin, toHHMM, focusSplit, BREAK_IDEAS, STRETCH_START as STRETCH_EARLY, type LifeBlock } from '../data/routine.ts'
 import { useStore } from '../lib/store.ts'
 import {
   dayNumber, fmtDate, quizModules, pickQuestions, recordQuiz, completeReflect, recordTest, reviewModules, weakestModule,
@@ -21,7 +21,7 @@ export function DayView({ day, onGo, toast }: Props) {
   const d = dayOf(day)!
   const todayN = dayNumber()
   const locked = day > todayN
-  const placed = packDay(d.slots)!
+  const placed = packDay(d.slots, day)!
   const [quiz, setQuiz] = useState<QuizCtx | null>(null)
   const [reflect, setReflect] = useState<number | null>(null)
   const [timer, setTimer] = useState<{ key: string; endsAt: number; focusMin: number } | null>(null)
@@ -31,7 +31,7 @@ export function DayView({ day, onGo, toast }: Props) {
     if (slot.kind === 'test' || slot.kind === 'final') {
       const final = slot.kind === 'final'
       const mods = final ? modulesUpTo(day) : weekModules(weekOf(day))
-      setQuiz({ title: slot.title, subtitle: final ? 'Everything from the 30 days' : 'Surprise questions from this week', qids: pickQuestions(mods, final ? FINAL_SIZE : TEST_SIZE), index, mode: final ? 'final' : 'test' })
+      setQuiz({ title: slot.title, subtitle: final ? `Everything from the ${LAST_DAY} days` : 'Surprise questions from this week', qids: pickQuestions(mods, final ? FINAL_SIZE : TEST_SIZE), index, mode: final ? 'final' : 'test' })
       return
     }
     const mods = quizModules(day, slot)
@@ -64,19 +64,23 @@ export function DayView({ day, onGo, toast }: Props) {
 
   // Build the timeline
   type Row = { start: string; end: string; life?: LifeBlock; slot?: number; free?: boolean }
-  const rows: Row[] = [...MORNING, LUNCH, EVENING_WALK, DINNER].map(b => ({ start: b.start, end: b.end, life: b }))
+  const rows: Row[] = [...MORNING, LUNCH, EVENING_WALK, FREELANCE, DINNER].map(b => ({ start: b.start, end: b.end, life: b }))
   rows.push(...placed.map(p => ({ start: p.start, end: p.end, slot: p.index })))
-  for (const [ws, we] of WINDOWS) {
+  const windows = windowsFor(day)
+  windows.forEach(([ws, we], w) => {
     const used = placed.filter(p => toMin(p.start) >= toMin(ws) && toMin(p.end) <= toMin(we))
-    if (ws === '20:30' && !used.length) continue // evening block only on long days
+    if (w === 3) return // Block 3 only runs as long as the day needs it
     const last = used.length ? Math.max(...used.map(p => toMin(p.end))) : toMin(ws)
     if (last < toMin(we)) rows.push({ start: toHHMM(last), end: we, free: true })
-  }
+  })
   rows.sort((a, b) => toMin(a.start) - toMin(b.start))
 
   const stretches = s.stretches.filter(x => x.day === day)
-  const STRETCH_START = stretchStart(d.slots)
+  const STRETCH_START = stretchStart(d.slots, day)
+  const lateDay = STRETCH_START !== STRETCH_EARLY
   const recStart = toMin(STRETCH_START) + stretches.length * STRETCH_MIN
+  const extraEnd = recStart + (recovery ? RECOVERY_MIN : 0)
+  const NIGHT = nightBlocks(lateDay ? toHHMM(extraEnd) : '22:45')
   const done = d.slots.filter((_, i) => s.slots[slotKey(day, i)]?.status === 'done').length
 
   return (
@@ -85,7 +89,7 @@ export function DayView({ day, onGo, toast }: Props) {
         <div>
           <div className="eyebrow">Day {day} of {LAST_DAY} · Week {weekOf(day)} · {fmtDate(day)}{day === todayN && ' · TODAY'}</div>
           <h2>{d.theme}</h2>
-          <div className="muted">{d.hours} h focused study{d.light ? (day > 30 ? ' (review day)' : ' (light Sunday)') : ''} · {done}/{d.slots.length} blocks done</div>
+          <div className="muted">{d.hours} h focused study + 3 h freelancing{d.light ? (SUNDAYS.includes(day) ? ' (light Sunday)' : day === FINAL_DAY ? ' (final day)' : ' (review day)') : ''} · {done}/{d.slots.length} blocks done{day === 1 ? ' · today starts at 11 AM' : ''}</div>
         </div>
         {locked && <div className="pill warn">Locked until {fmtDate(day)} — no skipping ahead</div>}
       </header>
@@ -110,11 +114,11 @@ export function DayView({ day, onGo, toast }: Props) {
               timer={timer} setTimer={setTimer} onQuiz={() => startQuiz(i)} onReflect={() => setReflect(i)} />
           })}
 
-          <div className="row life"><Time a={STRETCH_START} b={toHHMM(toMin(STRETCH_START) + Math.max(60, stretches.length * STRETCH_MIN))} />
+          {!(lateDay && stretches.length === 0) && <div className="row life"><Time a={STRETCH_START} b={toHHMM(toMin(STRETCH_START) + (lateDay ? stretches.length * STRETCH_MIN : Math.max(60, stretches.length * STRETCH_MIN)))} />
             <div>
               <b>Stretch zone</b>
               {stretches.length === 0
-                ? <div className="muted">No failed quizzes — light revision of today’s notes or family time.</div>
+                ? <div className="muted">{lateDay ? 'No failed quizzes — go straight to your journal.' : 'No failed quizzes — light revision of today’s notes or family time.'}</div>
                 : stretches.map((x, k) => {
                   const [dd, ii] = x.slotKey.split('-').map(Number)
                   const sl = dayOf(dd)!.slots[ii]
@@ -129,12 +133,12 @@ export function DayView({ day, onGo, toast }: Props) {
                   )
                 })}
             </div>
-          </div>
+          </div>}
           {recovery && (
             <div className="row life"><Time a={toHHMM(recStart)} b={toHHMM(recStart + RECOVERY_MIN)} />
               <div><b>Recovery block: Day {recovery.missedDay}</b> <span className="muted small">— see the box at the top</span></div></div>
           )}
-          {STRETCH_START !== '20:30' && (stretches.length > 0 || recovery) && <div className="muted small note">Tonight’s extra time runs after the evening study block, so it uses your reading time.</div>}
+          {lateDay && (stretches.length > 0 || recovery) && <div className="muted small note">Tonight’s extra time runs after Block 3, so lights-out moves later by the same amount.</div>}
           {NIGHT.map((b, k) => <LifeRow key={`n${k}`} b={b} />)}
         </section>
 
@@ -222,7 +226,7 @@ function FocusTimer({ id, focusMin, timer, setTimer, disabled }: { id: string; f
         clearInterval(t); setTimer(null); addFocusDone()
         document.title = 'Break time!'
         alert('Focus block complete. Take your break: water + stretch.')
-        document.title = 'Top 1% — 30-Day Prep'
+        document.title = 'Top 1% — 50-Day Prep'
       }
     }, 1000)
     return () => clearInterval(t)

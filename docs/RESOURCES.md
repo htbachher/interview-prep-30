@@ -4,15 +4,15 @@ Free, official or widely used sources. Add your own (Scaler, Zeux, old notes) as
 
 | Track | Resources |
 |---|---|
-| DSA (Java) | NeetCode roadmap (neetcode.io/roadmap) for problem order · LeetCode problem numbers are in each block · Java Collections docs (docs.oracle.com) |
-| System Design | *Designing Data-Intensive Applications* · ByteByteGo / *System Design Interview* vol. 1–2 · Azure Architecture Center (learn.microsoft.com/azure/architecture) · your Scaler sessions |
-| LLD | refactoring.guru/design-patterns · your own C#/Java implementations in a repo |
+| DSA (Java) | **NeetCode 150** (neetcode.io/practice — the plan follows its roadmap order; watch the video only after you have tried a problem for 25 min) · LeetCode problem numbers are in each block · Java Collections docs (docs.oracle.com) |
+| System Design | *Designing Data-Intensive Applications* · **Alex Xu, *System Design Interview* Vol 1 (all 16 chapters) and Vol 2 (all 13 chapters)** — read a chapter, close the book, redraw the design from memory · Azure Architecture Center (learn.microsoft.com/azure/architecture) · your Scaler sessions |
+| LLD | **Head First Design Patterns, 2nd ed.** (chapters 1–13; write each pattern again in C#) · Claude as interviewer for your 3 case studies · refactoring.guru/design-patterns · your own C#/Java implementations in a repo |
 | .NET | learn.microsoft.com/dotnet · learn.microsoft.com/aspnet/core · learn.microsoft.com/ef/core · Stephen Toub's .NET performance blog posts |
 | Azure | MS Learn AZ-900 learning path and free practice assessment · learn.microsoft.com/azure/cosmos-db · Azure Well-Architected Framework |
 | React | react.dev/learn · TanStack Query docs · React Testing Library docs |
 | AI | learn.microsoft.com/azure/ai-foundry (Azure OpenAI) · learn.microsoft.com/semantic-kernel · modelcontextprotocol.io · github.com/modelcontextprotocol/csharp-sdk · Anthropic Academy (Claude 101) · docs.anthropic.com prompt engineering guide |
 | Behavioral | STAR method · *The Staff Engineer's Path* (Tanya Reilly) · staffeng.com |
-| English | Record yourself; compare Day 1, 19 and 29 recordings |
+| English | Record yourself; compare your Day 1, 3 and 31 recordings |
 | EQ & resilience | *Deep Work* · *Atomic Habits* · Inner Engineering program · *Emotional Intelligence* (Daniel Goleman) |
 
 ## Principles & Patterns (C#)

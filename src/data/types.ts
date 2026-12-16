@@ -20,7 +20,8 @@ export interface Slot {
   track: Track
   kind: SlotKind
   title: string
-  min: 30 | 60 | 90
+  /** minutes: 20 (warm-up) or a multiple of 30 */
+  min: number
   /** quiz pool: a module id, or "mix:<track>" to sample the whole track */
   m?: string
   tasks: string[]

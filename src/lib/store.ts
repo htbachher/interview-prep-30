@@ -15,7 +15,7 @@ export interface State {
   slots: Record<string, SlotState>
   stretches: Stretch[]
   quizzes: QuizRecord[]
-  tests: Record<string, TestResult> // key: "w1".."w4", "final"
+  tests: Record<string, TestResult> // key: "w1".."w6", "final"
   xp: XpEvent[]
   habits: Record<number, HabitDay>
   journal: Record<number, JournalDay>
@@ -25,7 +25,8 @@ export interface State {
   recovery: Record<number, RecoveryState>
 }
 
-const KEY = 'top1prep.v1'
+// New key for the 45-day plan (started fresh on 16 Dec 2026).
+const KEY = 'top1prep45.v1'
 const empty = (): State => ({ version: 1, slots: {}, stretches: [], quizzes: [], tests: {}, xp: [], habits: {}, journal: {}, focusDone: 0, badges: {}, recovery: {} })
 
 function load(): State {

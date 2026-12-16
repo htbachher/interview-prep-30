@@ -1,18 +1,21 @@
 // Checks the plan: hours match, every day fits the routine, every quiz has enough questions.
 // Run: npm run check
 import { PLAN, MODULES, modulesFor } from '../src/data/index.ts'
+import { LEFTOVER } from '../src/data/plan.ts'
 import { packDay } from '../src/data/routine.ts'
 
 let errors = 0
 const err = (m: string) => { errors++; console.error('✗', m) }
 
-if (PLAN.length !== 35) err(`plan has ${PLAN.length} days, expected 35`)
+if (PLAN.length !== 50) err(`plan has ${PLAN.length} days, expected 50`)
+if (LEFTOVER.dsa || LEFTOVER.design.length || LEFTOVER.other.length) err(`content did not fit: ${JSON.stringify(LEFTOVER)}`)
 let total = 0
 for (const d of PLAN) {
-  const mins = d.slots.reduce((a, s) => a + s.min, 0)
+  const mins = d.slots.reduce((a, s) => a + (s.early ? 0 : s.min), 0) // warm-up is outside the study hours
   total += mins
   if (mins !== d.hours * 60) err(`day ${d.day}: slots sum to ${mins / 60}h, declared ${d.hours}h`)
-  if (!packDay(d.slots)) err(`day ${d.day}: does not fit into the study windows`)
+  if (!packDay(d.slots, d.day)) err(`day ${d.day}: does not fit into the study windows`)
+  d.slots.forEach((s, i) => { if (!s.early && s.min % 30) err(`day ${d.day} slot ${i}: ${s.min} min is not a multiple of 30`) })
   d.slots.forEach((s, i) => {
     if (s.kind === 'learn') {
       if (!s.m) return err(`day ${d.day} slot ${i}: learn slot without module`)

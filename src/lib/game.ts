@@ -75,7 +75,7 @@ export function reviewModules(day: number): { due: { m: string; ago: number }[];
 
 /** Weakest module this week (or overall on the final day). */
 export function weakestModule(day: number): string | null {
-  const pool = day >= 29 ? modulesUpTo(day) : weekModules(weekOf(day))
+  const pool = day >= 46 ? modulesUpTo(day) : weekModules(weekOf(day))
   const acc = moduleAccuracy()
   const scored = pool.filter(m => acc[m]?.seen >= 3).sort((a, b) => acc[a].pct - acc[b].pct)
   if (scored.length) return scored[0]
@@ -219,12 +219,13 @@ export const HABITS: { id: string; label: string; hint?: string }[] = [
   { id: 'inner', label: 'Inner Engineering practice' },
   { id: 'noSugar', label: 'No added sugar' },
   { id: 'noCheeseBread', label: 'No cheese, no bread' },
-  { id: 'read', label: 'Read a book 30 min' },
+  { id: 'read', label: 'Read a book (20+ min)' },
   { id: 'calm', label: 'Calm day — no fights, used STOP when triggered' },
   { id: 'pause', label: 'Paused before reacting (anger / impulse) every time today' },
   { id: 'deepWork', label: 'Phone away in every study block' },
   { id: 'journal', label: 'Journal written' },
-  { id: 'sleep', label: 'Lights out by 10:30 PM' },
+  { id: 'sleep', label: 'Lights out on time (after the journal)' },
+  { id: 'freelance', label: 'Freelancing block done, on time' },
 ]
 
 export function setHabit(day: number, id: string, value: number | boolean) {
